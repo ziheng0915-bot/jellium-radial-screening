@@ -1,0 +1,111 @@
+\section{Active price branches and two reverse counts}
+\label{app:active-geometry}
+All addresses and parent indices here are zero-based. Intervals use
+scaled length \(x=sr\) and include only their left endpoint. Each ordinary column starts with three short-range terms,
+two cutoff terms (\(c,g\)) and two arm intervals
+(\([a,b),[a,m)\)). Price entries are in units of \(1/320\).
+The constants \(k_j\) and weights \(w_j\) are unscaled integers. The following table
+partitions the positive columns, not the distinct parent tuples.
+Fixed and tight apply to the upper end of the chord fee;
+the latter \emph{replaces} the former, never adds a second fee.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Branch & Fixed & Tight & Other\\ \hline
+Plain \(k=12,13\) & & & \(244+1\)\\
+\(c\) alone &69&26&\\
+Narrow \(g\) alone &8&5&\\
+Wide \(g\) alone &0&1&\\
+\(c\) and narrow \(g\)&37&10&\\
+\(c\) and wide \(g\)&6&2&\\
+Angular \(c\) replacement &&&15\\
+Special \(k=13\), both labels &&&1\\ \hline
+Total &120&44&261
+\end{tabular}
+\end{center}
+
+The table below gives the reverse test for each active label.
+In the first three lines the gate is \((\ell,M_*,u)\);
+in the last it is the arm floor, arm cap and lower axis test
+for the weighted reversal. All fees are right-continuous,
+starting at \(T\) (first angular cut for the last line) and
+ending just before \(Y\). The middle cuts are those of
+Section~\ref{sec:pair-prices}. Entries are \emph{per label}.
+\begin{center}
+\small
+\begin{tabular}{lll}
+Label & Reverse gate & Ordered fee sequence\\ \hline
+\(c\), narrow \(g\)&\(1.120,1.173,1.0976\)&\((4,5,4)/4\)\\
+Wide \(g\), parent \(\ge437\)&\(1.099,1.1875,1.0976\)&\((4,4,5,4)/4\)\\
+Special \(c,g\)&\(1.120,1.17965,1.071\)&\((5,4,5,4)/4\)\\
+Angular \(c\)&\(1.095,1.173,1.090\)&\(9q_{j+1}/4\)\\
+\end{tabular}
+\end{center}
+Use the common corner and short-axis tests for every parent.
+For an ordinary discounted label with cutoff \(t_0=c,g\), add
+\(-1/4\) on \([U,t_0)\) and \(J/4\) on each corresponding
+subinterval of \([T,Y)\). Use the ordinary reverse slabs for
+\(c\) and narrow \(g\); every active wide \(g\) uses the refined
+\(M_*=1.1875\) slabs. Fixed \(Y\) is \(1.76\) for wide \(g\);
+otherwise \(1.72,1.75,1.78\) according as \(A\ge1.08\),
+\(1.07\le A<1.08\), or \(A<1.07\). Tight uses the rounded
+sharp bound. Special \(k=13\) uses both labels with the same
+cutoffs and the special slabs. Angular rows retain one \(c\)
+discount but substitute the \(9w/4\) steps for the entire
+single-chord fee. Plain rows make no changes.
+
+In the table indexed in Appendix~\ref{sec:replay}, each triple \((l,r,n)\)
+means \(n/320\) on \([l,r)10^{-8}\) before multiplication
+by the row weight. For combined labels the numerator already
+includes both. The ordinary cost numerator \(\sum_j k_jw_j\) is
+\(925890546976162116964\); physical \(P_5\) is separate.
+
+\paragraph{A common local construction.}
+Put the tips at \((0,0,\pm U/2)\) and take five centers
+\[
+ (\rho\cos(2\pi j/5),\rho\sin(2\pi j/5),0),\qquad
+ 0\le j<5,\qquad \rho^2=R^2-U^2/4 .
+\]
+In both examples \(a\le R<m,\ A<U<c\) and
+\(U^2<2R^2(1-h_{k+1})\); hence all five centers are dangerous
+for each label. The shortest center distance \(D\) satisfies
+\(D^2=\rho^2(5-\sqrt5)/2\) and exceeds \(A\). No conflict
+removal is needed. Each label therefore has five occurrences,
+four covered on the axis and one to transfer. The five gaps tie:
+choose the chord between centers 0 and 1 in each account.
+On reversal its common lens contains exactly the two tips in
+this cloud: all other centers are at least \(D>M_*\) from
+the chord ends. Thus there is \emph{one} selected edge per
+label, not five or two orientations. The tariff below pays the
+uniform capacity, not merely this observed one edge.
+
+\paragraph{Address 29888, parent 466.}
+Here \(k=12,\ (a,A,U,R)=(1.095,1.085,1.0976,1.172)\),
+\(m=1.17245,\ b=1.18745,\ c=1.12134716,\ g=1.12859715\).
+The discount is \(-2/4\) on \([U,c)\) and \(-1/4\) on
+\([c,g)\). At the source the total ordered price is
+\(10/4-2/4-1=1\), including both negative arm terms.
+The tight \(c\) fee has cuts
+\[
+ (1.18223085,1.32,1.45,1.67003776),\qquad J=(4,5,4).
+\]
+The tight wide \(g\) fee has cuts
+\[
+ (1.17775048,1.19,1.31,1.48,1.74518916),\qquad J=(4,4,5,4).
+\]
+Since \(1.217<D<1.218\), the first \(c\) and second \(g\)
+tiers apply. The same chord carries \(4/4+4/4=2\), with no
+base terms there.
+
+\paragraph{Address 31022, parent 68.}
+Here \(k=13,\ (a,A,U,R)=(1.085,1.07475,1.075,1.177)\),
+\(m=b=1.17705,\ c=g=1.09920301\).
+The discount is \(-2/4\) on \([U,c)\), so the source price is
+\(10/4-2/4=2\) since \(U<a\). Both labels use
+\[
+ (1.19362701,1.23,1.38,1.50,1.74637902),\qquad J=(5,4,5,4).
+\]
+Now \(1.230<D<1.231\), so the second tier gives \(2(4/4)=2\)
+at the selected chord. In neither example does equality of the
+chosen chords merge accounts. These clouds test local counting,
+not stationarity or realizability as energy minimizers.

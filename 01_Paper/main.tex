@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{url}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,bookmarksdepth=2,linktoc=all,pdfauthor={Xu Ziheng},
+ pdftitle={A certified lower bound for three-dimensional Coulomb Jellium}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eJ}{e_{\mathrm{Jel}}}
+\title{\vspace*{.09\textheight}A certified lower bound for three-dimensional Coulomb Jellium\\
+\large Geometric prices and a strict gap to pure radial screening}
+\author{Xu Ziheng\\[3pt]
+\small\href{mailto:2740312534@zju.edu.cn}{\texttt{2740312534@zju.edu.cn}}\\[1pt]
+\small ORCID: \href{https://orcid.org/0009-0002-8600-5189}{\texttt{0009-0002-8600-5189}}}
+\date{}
+\setcounter{tocdepth}{2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted lower bound for classical three-dimensional
+Coulomb Jellium with density one and interaction \(1/r\). For neutral
+cubes, with point locations minimized over all of space before taking
+the lower limit per particle over integer volumes, the bound is
+\(\eJ\ge -1.448053927420\).
+The proof separates a positive-type full neutral field from a short-range
+pair ledger. An interior stability estimate justifies geometric prices
+on local neighborhoods. The remaining pair energy pays three explicit
+real-space credits, with no reuse of the same residual contribution.
+Finite numerical inequalities are certified over their continuous domains
+and tails using the supplied rational tables
+and the Python standard library. The body-centered cubic
+lattice is a trial comparison; the lower bound does not identify a
+minimizing structure. An independently validated dual witness also
+bounds the cost of pure radial positive-type screening from below
+by \(1.448091799880\), giving a strict separation in the specified
+class. The improved physical bound increases the guaranteed gap
+to \(0.000037872460\).
+An independent cold build verified both theorems in Lean 4.16.0
+(Appendix~\ref{sec:replay}), and separate Python checks
+independently verify the finite rational arithmetic.
+Theorem~\ref{thm:physical} and the separation in
+Theorem~\ref{cor:strict-separation} use four explicit inputs from the
+published Musin--Tarasov results on optimality and contact geometry
+for 13 and 14 points, while the pure-screening floor requires none.
+\end{abstract}
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\input{introduction}
+
+\input{framework}
+\input{stability}
+\input{geometry}
+\input{real_credits}
+\input{scope}
+\input{separation}
+
+\section{Conclusion}
+The geometric constraints increase the guaranteed gap to pure screening
+by \(35\,557\,623\cdot10^{-12}\) over the previous comparison.
+The distance from our lower bound to the BCC trial value is approximately
+\(0.00382318\). Determining the unrestricted minimum remains open.
+
+\appendix
+\input{geometry_appendix}
+\input{dual_appendix}
+\input{reproducibility}
+
+\phantomsection
+\addcontentsline{toc}{section}{Declaration of AI assistance}
+\paragraph{Declaration of AI assistance.}
+Large language models assisted with the exploration of proof strategies,
+derivations and counterexamples, the search for numerical witnesses,
+the development of verification code and Lean~4 proofs, and the
+drafting, editing and critical review of the manuscript.
+The exact rational checks and the Lean kernel checks are described
+in Appendix~\ref{sec:replay}, which distinguishes their scope from
+the analytic arguments and the external geometric inputs.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\input{references}
+\end{document}

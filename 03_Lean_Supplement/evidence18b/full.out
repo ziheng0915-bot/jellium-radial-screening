@@ -1,0 +1,8 @@
+stage assemble159 OK 1.173 s
+stage historical OK 0.325 s
+stage coverage OK 0.388 s
+stage checks_preflight OK 0.986 s
+stage compile OK 12440.634 s
+stage checks OK 4791.904 s
+receipt SHA-256 619d88c55a991b161a8069e84ea93dd3248027da9f213f9ea873afaa07a3a4d3
+R160_COLD_FULL_PASS

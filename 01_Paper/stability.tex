@@ -1,0 +1,275 @@
+% Include with amsmath, amssymb, amsthm and a declared lemma environment.
+\section{Finite minimizers and bulk stability}
+\label{sec:bulk-stability}
+
+Our goal is a pointwise separation for true finite minimizers,
+not an average over candidate structures. Depth means distance
+from the boundary of the cube for a site inside it.
+We prove a global core \(0.68\) and the stronger core \(0.683\)
+whenever at least one endpoint has depth at least seven.
+Write \(\Lambda=[0,L]^3\), \(N=L^3\in\mathbb N\),
+\(v(x)=|x|^{-1}\), and \(V_\Lambda=v*{\bf1}_\Lambda\).
+The particle energy is a sum over \emph{unordered} pairs.
+For fixed other positions the insertion potential of particle \(i\) is
+\(h_i(y)=\sum_{j\ne i}v(y-x_j)-V_\Lambda(y)\).
+It diverges at collisions and equals \(-|y|^{-1}+O(|y|^{-2})\)
+at infinity. It therefore attains a negative global minimum.
+The background potential is continuous by local integrability and
+translation continuity of the truncated Coulomb kernel. Outside the
+closed cube and the other particles the insertion potential is harmonic.
+A negative minimum in this connected exterior would make it constant
+by the strong minimum principle, contradicting its far field.
+Moving each exterior position in succession to an insertion minimizer
+cannot increase energy. Compactness and lower semicontinuity on
+\(\Lambda^N\) yield a full-space minimizer, and the same principle
+confines \emph{every} such minimizer to the closed cube. Boundary
+particles are allowed. In the sequel \(x_i\) denotes a true minimizer,
+not a constrained optimizer or an arbitrary trial cloud.
+
+\subsection{A global hard core without boundary differentiation}
+
+For a pair at distance \(r\) with axial direction \(u\), displace the
+first point by \(t\omega\) and the second by
+\(t(2uu^{\mathsf T}-I)\omega\), with \(\omega\) uniform on the unit
+sphere. Both marginals are uniform on a sphere of radius \(t\).
+By Newton's theorem the expected interaction with every fixed
+particle does not increase. At either moving position the expected
+background contribution increases by at most \(2\pi t^2/3\):
+at distance \(l\) from the original center the spherical mean is
+\(1/\max(l,t)\), by integrating
+\((l^2+t^2-2ltz)^{-1/2}\) against \(dz/2\) on \([-1,1]\).
+Hence \(4\pi\int_0^t(1/l-1/t)l^2\,dl=2\pi t^2/3\);
+the decrease of the average Coulomb kernel is confined to the probe
+ball, and integrating it against density at most one gives this bound.
+This reasoning includes boundary sites and does not use their Hessians.
+The relative displacement is transverse, and the pair expectation is
+\[
+ \frac12\int_{-1}^1
+  \frac{dz}{\sqrt{r^2+4t^2(1-z^2)}}
+ =\frac{\arctan(2t/r)}{2t}
+ =\frac1r-\frac{4t^2}{3r^3}+O(t^4).
+\]
+Minimality and \(t\downarrow0\) give \(r\ge\pi^{-1/3}>0.68\) globally.
+This bound, approximately \(0.682784\), falls short of the catalogue
+threshold \(0.68269/s\simeq0.682810\) by about \(2.6\times10^{-5}\).
+The interior bound \(r>0.683\) below bridges precisely this gap.
+The bound is not asserted for arbitrary configurations.
+
+\subsection{An interior block inequality}
+
+Keep boundary particles fixed and let \(H\) be the Hessian in the
+interior positions. Away from collisions the background is smooth
+inside the cube and \(\Delta V_\Lambda=-4\pi\).
+Thus \(H\succeq0\), each diagonal \(3\times3\) block has trace \(4\pi\),
+and each mixed block is
+\[
+ B_{ij}=\frac{I-3uu^{\mathsf T}}{r^3},\qquad
+ u=(x_i-x_j)/r .
+\]
+This block is the negative displacement Hessian of \(1/r\);
+the sign and the absence of a factor two are important.
+Every block is symmetric, and mixed blocks are traceless.
+
+For \(J_{ab}=e_ae_b^{\mathsf T}-e_be_a^{\mathsf T}\) one has
+\(\sum_{a<b}J_{ab}M J_{ab}^{\mathsf T}=\operatorname{tr}(M)I-M^{\mathsf T}\).
+Apply this blockwise by conjugating \(H\) with copies of \(J_{ab}\)
+on every block. Their sum is \(4\pi I-H\succeq0\).
+The block symmetry, not merely symmetry of the full matrix, is used
+here. Consequently \(H^2\preceq4\pi H\).
+
+For an interior pair set \(Q=I-2uu^{\mathsf T}\) and use the
+three-column matrix having block \(I\) at \(i\), \(-Q\) at \(j\),
+and zero elsewhere. Its \(H\)-quadratic trace is \(8\pi-8/r^3\).
+Comparing \(H^2\) and dropping the two squares at \(i,j\) yields
+\[
+ \sum_{\substack{k\ne i,j\\x_k\in\Lambda^\circ}}
+   \|B_{ki}-B_{kj}Q\|_{\rm F}^2
+ \le 32\pi(\pi-r^{-3}).
+ \tag{S1}\label{eq:bulk-hessian}
+\]
+The matrices \(B_{ki}\) and \(B_{kj}Q\) have opposite determinant
+signs. A singular point of the line segment between them provides
+a unit vector on which their endpoint images are antiparallel.
+Their smallest singular values are \(r_{ki}^{-3}\) and \(r_{kj}^{-3}\).
+The norm in each summand of \eqref{eq:bulk-hessian} is therefore at
+least \(r_{ki}^{-3}+r_{kj}^{-3}\).
+
+\subsection{Counting interior points and excluding a shorter pair}
+
+Here are the two sufficient counting estimates and the geometry of
+their domains. Put
+\(\Phi=\sum_i v(\,\cdot-x_i)-V_\Lambda\),
+\(\lambda=\max_i h_i(x_i)\), and \(\mathsf A=2\pi/3\).
+Since \(h_i(x_i)\le h_i(y)\le\Phi(y)\) for every \(i\),
+relocation implies \(\Phi\ge\lambda\), even though the values at
+different sites need not agree. In the particle-free ball of radius
+\(d=0.68\) after removing the central charge, the spherical mean of
+\(h_i-h_i(x_i)\) is at most \(\mathsf A d^2\) by Newton's formula.
+The harmonic majorant with the same boundary data uses the Poisson
+kernel \(P_t(z)=(1-t^2)(1+t^2-2tz)^{-3/2}\) with respect to
+uniform probability, at relative radius \(t\) and directional cosine
+\(z\). Its maximum occurs at \(z=1\).
+On each sphere of radius \(a=0.24\) about a particle, the
+Poisson bound in the \(0.68\)-ball for the nonnegative subharmonic
+function \(h_i-h_i(x_i)\) gives
+\[
+ \Phi\le\lambda+C,\quad C=7.32,\qquad
+ 1/a+\mathsf A(0.68)^2\frac{1+a/0.68}{(1-a/0.68)^2}<C .
+\]
+Outside all the disjoint \(a\)-balls this follows by the maximum
+principle. Indeed, if \(\lambda+C<0\), exhaustion first gives \(\Phi\le0\).
+Neutrality gives exactly zero average on every sufficiently large
+sphere enclosing the cube, forcing equality there. The strong
+maximum principle for the subharmonic potential on the connected
+complement of the closed balls would then force equality throughout,
+contradicting the negative boundary cap.
+Inside a ball add at most the spike \((1/|x-x_i|-1/a)_+\), by applying
+the subharmonic maximum principle to the self-removed potential.
+Average these upper and lower bounds on comparison spheres of
+radii \(t=R-a\) and \(t_0\le t-a\) about a center of depth at least
+\(t\).
+Newton's theorem makes the background increase exactly
+\(\mathsf A(t^2-t_0^2)\). Indeed, if \(d_i\) is the distance to the comparison center
+and \(S_t(d_i)\) the mean of the spike there, the upper cap
+on the larger sphere minus the lower bound on the smaller gives
+\[
+ \mathsf A(t^2-t_0^2)-C
+ \le \sum_i\left[\frac1{\max(t_0,d_i)}
+             -\frac1{\max(t,d_i)}+S_t(d_i)\right].
+\]
+The resulting nonnegative weights vanish at
+distance \(\ge R\). Outside the spike band the maximum is
+\(1/t_0-1/t\). Within it the combined weight is at most
+\(5a/[4(t-a)t]\): writing \(d\) for the displacement between the
+center and the spike, the latter's mean is
+\((a-|d-t|)^2/(4adt)\) for \(|d-t|<a\), and the Newton difference
+is at most \(a/[(t-a)t]\) there. Thus when the same maximum is
+valid in the spike band, the open ball contains at least
+\[
+ \left\lceil
+  \frac{\mathsf A(t^2-t_0^2)-7.32}{1/t_0-1/t}
+ \right\rceil
+ \tag{S2}\label{eq:bulk-count-one}
+\]
+particles, with the self point included.
+
+A second estimate uses the \(\sigma_{a'}\)-smoothed potential with
+\(a'=0.27\), where \(\sigma_t\) is spherical probability.
+The bounds \(\lambda\le\sigma_{a'}*\Phi\le\lambda+4.681\)
+hold at depth at least 3. For clarity, the ingredients are:
+at depth at least \(0.68\), adding
+\(\mathsf A(0.68^2-|x-x_i|^2)\) to the self-removed
+nonnegative difference gives a harmonic function in its particle
+ball. The normalized boundary values are a probability law; its
+directional first moment is zero and its second moment lies in
+\([1/5,3/5]\), by stationarity and the quadratic term
+\((15z^2-5)t^2/2\) in the Poisson expansion. Nonnegativity of
+the self-removed difference implies the lower second-moment bound;
+the upper bound follows by adding the two perpendicular lower
+bounds. The Hermite quadratic interpolant of the Poisson kernel
+at \(-3/5\) (value and derivative) and \(1\) (value) is a
+majorant by positivity of the third derivative. Its quadratic
+coefficient is positive, so the expected value is bounded by that
+for masses \(5/8,3/8\) at \(-3/5,1\), respectively. In detail, the expansion is for the harmonic majorant;
+the normalized nonnegative difference equals
+\(\mathbb E P_t(Z)-1+t^2\). Hence its quadratic coefficient is
+\((15\mathbb E Z^2-3)/2\), not the majorant's coefficient.
+With \(t=a'/d\), direct rational enclosure gives
+\[
+ \frac1{a'}+\mathsf A d^2
+ \left(t^2-1+\frac{5P_t(-3/5)+3P_t(1)}8\right)<4.52767 .
+\]
+At radius \(a'\) this gives \(\Phi\le\lambda+4.52767\) on those spheres.
+
+For a fixed \(y\) of depth at least 3 subtract \(\mathsf A|x-y|^2\)
+from \(\Phi\) in \(B_2(y)\) outside the \(a'\)-balls. All obstacles
+meeting this region have centers of depth at least
+\(3-2-a'>0.68\). The harmonic comparison has caps
+\(\lambda+4.52767\) on the obstacles and at most
+\(\lambda+7.32-4\mathsf A<\lambda\) on the outer boundary.
+If \(y\) lies within one of the disjoint obstacles, compare
+\(h_i\) directly on that obstacle with the constant
+\(\lambda+4.52767-1/a'\), using subharmonicity. This proves the pointwise
+bound at \(y\) with the possible central spike. Newton's exact
+identity at that same \(y\) is
+\[
+  (\sigma_{a'}*\Phi)(y)=\Phi(y)+\mathsf A a'^2
+    -\sum_i(v(y-x_i)-1/a')_+ .
+\]
+At a particle interpret this in the self-removed sense, or by
+continuity. It cancels the spike at \(y\), not its spherical average,
+and \(4.52767+\mathsf A a'^2<4.681\). The constants are checked by directed rational arithmetic.
+
+For \(0<R_0<T\), at depth at least \(3+T\), compare spherical means
+of this smoothed potential at \(R_0,T\).
+The difference kernel is the convolution of \(\sigma_{a'}\)
+with \(1/\max(R_0,|\cdot|)-1/\max(T,|\cdot|)\),
+hence nonnegative, at most \(1/R_0-1/T\),
+and vanishes at distances \(\ge T+a'\).
+The background term is again exact. This gives the open-ball bound
+\[
+ n(T+a')\ge
+ \left\lceil\frac{\mathsf A(T^2-R_0^2)-4.681}{1/R_0-1/T}\right\rceil .
+ \tag{S3}\label{eq:bulk-count-two}
+\]
+The two estimates are alternatives for the same radius, not additive.
+
+Suppose \(x_i\) is at depth at least \(7\) and \(r_{ij}\le b\),
+where \(b=0.683\). The partner and every site counted in the
+following open balls are interior. At radius \(R_j>b\), each
+summand counted in \eqref{eq:bulk-hessian} is at least
+\(p_j=(R_j^{-3}+(R_j+b)^{-3})^2\). Both \(i,j\) are in each
+prefix count and must be removed. If \(n_j\) is any lower count
+including those two, then the sum of squared norm prices is at least
+\(\sum_j(p_j-p_{j+1})(n_j-2)\), with \(p_{j+1}=0\) after the final
+radius. This is a pointwise sum of nested indicators, not a deduction
+of annular counts by subtracting lower bounds.
+
+Use \(R_j=j/20\), \(42\le j\le139\), and the admissible inner
+radii on the same \(1/20\) mesh in \eqref{eq:bulk-count-one}.
+Where \(T=R_j-a'\le4\), also use \eqref{eq:bulk-count-two}
+on that mesh (take \(a'<R_0<T\)) and take the larger valid
+count, discarding
+nonimproving prefixes beginning with count two. Require \(1/t_0-1/t\ge5a/(4(t-a)t)\) for the first test.
+The procedure retains 91 radii, starting at \((2.2,3)\)
+and ending at \((6.95,722)\). This is a finite list of exact analytic
+mean inequalities. With directed bounds on \(\pi\), the lower
+sum exceeds \(0.30731\) and the right side of
+\eqref{eq:bulk-hessian} is below \(0.299461\) at \(r=b\).
+The latter is increasing in \(r\), so the shorter pair is impossible.
+Thus every particle at depth at least 7 is strictly farther than
+\(0.683\) from every other particle. This is not a new global
+hard core for pairs whose two ends lie in the boundary strip.
+
+\subsection{How the stability estimate enters the energy proof}
+
+Separation by \(0.68\) permits disjoint open \(0.34\)-balls.
+Those centered within a fixed depth of the boundary lie in an
+\(O(L^2)\)-volume strip after enlargement, so at most \(O(L^2)\)
+particles are omitted from any fixed-depth bulk set. In the screened
+energy ledger, apply the geometric price inequalities to the bulk
+subset, but retain the original signed measure in the field term
+and all self and background terms. The excluded pairs in a fixed
+range are \(O(L^2)\) by packing, and integrable short-range
+tails with a first moment justify the background boundary error.
+Specifically, for the point-background term, group centers in
+unit-width depth layers with \(O((L+1)^2)\) points per layer.
+The sum over layers of the omitted absolute tails is bounded by
+\(\int(1+|z|)|q_*(z)|\,dz\), where \(q_*\) is the short-range
+remainder. For the background-background term use
+\(0\le L^3-|\Lambda\cap(\Lambda-z)|\le \sqrt3 L^2|z|\).
+For omitted particle pairs the global core and packing in unit
+shells suffice with the verified polynomial-exponential decay of
+\(q_*\) away from zero.
+The trimmed point cloud is not assumed neutral.
+
+For the actual scaled geometry, with \(s=.999824805135299337\),
+it suffices that \(s(0.68286)>0.68269\).
+The stronger bulk theorem does not certify new geometry at the
+larger scaled distance by itself. No claim about crystallization
+is made in this section.
+
+The global separation alone would give only
+\(s(0.68)<0.68269\). We apply the scaled prices solely to the
+depth-seven set. If that set is empty, its pair sums vanish and the
+boundary estimate accounts for all sites.

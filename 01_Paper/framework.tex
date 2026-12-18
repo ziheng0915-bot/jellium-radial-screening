@@ -1,0 +1,416 @@
+\section{Main Results}\label{sec:theorem}
+Let \(\Lambda=[0,L]^3\), with \(N=L^3\) a positive integer.
+Write \(v(y)=1/|y|\), \(r_{ij}=|x_i-x_j|\),
+\(n=\sum_{i=1}^N\delta_{x_i}\), \(b={\bf1}_{\Lambda}\,dy\),
+and \(\mu=n-b\). Write
+\(D_h(\nu,\xi)=\iint h(y-z)\,d\nu(y)\,d\xi(z)\)
+when the integral exists. Define
+\[
+ E_v=\sum_{i<j}v(x_i-x_j)-D_v(n,b)+\tfrac12D_v(b,b),
+ \qquad E_N=\inf_{X\ {\rm injective}} E_v(X).
+\]
+Here \(X:\{1,\ldots,N\}\to\mathbb R^3\) ranges over all placements,
+including sites outside the cube. Excluding collisions is equivalent
+to assigning them infinite energy. For \(N=1\) only the pair sum
+vanishes. Define
+\[
+ \eJ=\liminf_{\substack{N\to\infty\\N\in\mathbb N}} E_N/N,
+ \qquad L=N^{1/3}.
+\]
+The side length need not be integral, and the value at \(N=0\) has no
+effect on the lower limit. A distinct trial placement and
+\(E_N\ge -NC-(K_0+K_1)L^2\) from \eqref{eq:finite-close} give
+finite \(E_N\).
+
+\begin{theorem}[Physical lower bound]\label{thm:physical}
+In the above normalization,
+\[
+ \eJ\ge -1.448053927419448491963052 .
+\]
+Rounding the certificate cost upwards to twelve places gives
+\(\eJ\ge-1.448053927420\).
+\end{theorem}
+Together with the BCC trial in Section~\ref{sec:bcc-trial}, this gives
+\(-1.448053927420\le\eJ\le e_{\rm BCC}\simeq-1.4442307515\).
+The physical proof uses the two optimality results and two contact
+conditions of Section~\ref{sec:mt} and Appendix~\ref{sec:replay}.
+
+Let \(v(x)=|x|^{-1}\) and let \(\mathcal F\) be the class of
+real, radial, continuous positive-type functions \(f\) on
+\(\mathbb R^3\) for which \(q=v-f\) lies in \(L^1(\mathbb R^3)\)
+and is nonnegative away from the origin. Positive type here means
+positive semidefiniteness of \((f(x_i-x_j))_{ij}\) for every finite
+list of points. Set
+\[
+ J(f)=\tfrac12\bigl(f(0)+\int_{\mathbb R^3}(v-f)(x)\,dx\bigr).
+\]
+Lists may contain repetitions and the quadratic forms use arbitrary
+real coefficients. The value assigned to \(v\) at zero in the integral
+is immaterial.
+
+\begin{theorem}[Pure screening and strict separation]\label{cor:strict-separation}
+For every \(f\in\mathcal F\), the standard screening bound
+\(\eJ\ge-J(f)\) follows from \(D_f(\mu,\mu)\ge0\) and the
+nonnegative integrable remainder off zero \cite{PriorScreen}.
+For each such \(f\) we have both
+\[
+ \begin{aligned}
+ J(f)&\ge 1.448091799880,\\
+ \eJ&\ge -J(f)+37\,872\,460\cdot10^{-12}>-J(f).
+ \end{aligned}
+\]
+\end{theorem}
+
+\paragraph{Proof architecture.}
+Section~\ref{sec:screen-ledger} separates the nonnegative field of the full neutral measure
+from a signed remainder. Section~\ref{sec:bulk-stability} proves the interior spacing needed
+to use the geometric prices of Section~\ref{sec:pair-prices}. These prices include the
+spherical code inputs specified there. Charging each directed edge
+once yields \eqref{eq:finite-base}. Section~\ref{sec:real-credits} recovers three disjoint
+parts of the remaining budget and passes to the lower limit, proving
+Theorem~\ref{thm:physical}. Section~\ref{sec:obstructions} tests the scope of restricted
+price families. The independent dual argument in Appendix~\ref{sec:pure-dual} supplies
+the pure-screen floor without spherical code inputs, used in Section~\ref{sec:strict-separation} to prove
+Theorem~\ref{cor:strict-separation}. All finite decimals in the
+construction are rational.
+
+\section{Screening and the base cost}\label{sec:screen-ledger}
+\subsection{Construction from rational witnesses}
+Use \(\widehat g(k)=\int e^{-ik\cdot y}g(y)\,dy\), with inverse
+factor \((2\pi)^{-3}\), and identify radial functions with their
+profiles. Put \(x=sr\), \(s=.999824805135299337\), \(\beta=1.37\).
+Take the rational coefficients \(c_0,\ldots,c_{144}\), pole numerator
+\(p\), and parameters \(h,w\) specified in Appendix~\ref{sec:replay}.
+Then \(M=\sum c_j+p=1000000006559249877727211\). Set
+\begin{align*}
+ B(x)&=\frac{e^{-33x}\sum_j c_j L_j(66x)+p e^{-\beta x}}{M}
+       +\frac hM x(1+658x)e^{-658x}\\
+     &\quad +w(1+14x)e^{-14x}\bigl(x/4+\sin(10x)/10\bigr),\\
+ q_s(r)&=B(sr)/r,\qquad f=v-q_s,\qquad
+ W(r)=e^{-20r}\sum_{j=0}^{24} q_j L_j^1(40r)/(j+1).
+\end{align*}
+The transfer coefficients \(q_j\) are fixed in the same appendix.
+The convention is
+\[
+ L_j^\gamma(z)=\sum_{i=0}^j\binom{j+\gamma}{j-i}\frac{(-z)^i}{i!},
+\]
+\(L_j=L_j^0\). In particular \(B(0)=1\), \(f(0)=-sB'(0)\).
+
+Write \(B_a\) for uniform probability on the solid ball of radius
+\(a\), and \(U_{a,b}=(b^3B_b-a^3B_a)/(b^3-a^3)\).
+The first four signed rows \(R_i\) are \(B_a-B_{.175}\) for
+\(a=.001,.1,.2,.25\), in order. The last two are
+\(U_{.26,.28}-U_{.30,.32}\) and \(U_{.18,.22}-U_{.28,.30}\).
+For every weight and direction \((z,u)\) in the Gram decomposition, append two zero coordinates to \(u\).
+Include also directions of weights \(.9,.1\), respectively, for
+\(m=5,6\): take the alternating maximal minors of
+\((\int |y|^{2j}\,dR_i)_{1\le j<m,\,1\le i\le m}\),
+normalize to unit \(\ell^1\) norm and zero-pad to six coordinates.
+The row factors \(3/(2j+3)\) of the ball moments cancel in this
+normalization. Set
+\[
+ G=\sum z uu^{\mathsf T},\qquad
+ \psi=\tfrac14\sum_{i,j}G_{ij}R_i*R_j .
+\]
+The rational checks of the Gram coefficients give
+\(z>0\), \(\sum |G_{ij}|\le2.4\) and absolute coefficient sum
+below four after collecting ball pairs. Thus \(\psi\) is supported
+in radius \(.64\), with variation below four. Its mass and second
+moment vanish by convolution of centered mass-zero rows. Each ball
+or shell transform averages \(\sin t/t\in[-1/4,1]\): on
+\([\pi,4]\) use \(\sin t\ge\pi-t\), and beyond \(4\) use
+\(|\sin t|\le1\). Hence
+\(0\le\widehat\psi\le 2.4(5/8)^2<1\) by the Gram form.
+
+\subsection{Positive residual and the finite identity}
+Use the transfer exactly once:
+\[
+ A=W-W*\psi,\qquad q_*=q_s+f*\psi+A,\qquad
+ F=(f-W)-(f-W)*\psi .
+\]
+Then \(v=q_*+F\). We prove \(D_F(\mu,\mu)\ge0\) without
+requiring either \(W\) or \(\psi\) to have a spatial sign.
+
+Let \(K=|k|\), \(X=(K/s)^2\). In units \(4\pi/s^2\), write
+\(\widehat q_s=N_q(X)/(M D_q(X))\). Radial Fourier integration
+transforms \(x^j e^{-ax}/x\) in these units to
+\[
+ \frac{1}{\sqrt X}\operatorname{Im}\left[
+      \frac{j!}{(a-i\sqrt X)^{j+1}}\right].
+\]
+For the modulation \((1+ax)e^{-ax}\sin(tx)/(tx)\), the result is
+\[
+ \frac{8a^3(a^2+t^2+X)}{((a^2+t^2+X)^2-4t^2X)^2},
+\]
+by the product of sines, including \(t=0\) by continuity.
+The \(j\)-th transfer basis function has transform divided by
+\(4\pi\) equal to
+\(40U_j((K^2-400)/(K^2+400))/(K^2+400)^2\),
+where here \(U_j\) is the Chebyshev polynomial of the second kind.
+Indeed, summing the unnormalized Laguerre functions against \(z^j\)
+gives \((1-z)^{-2}\exp[-20r(1+z)/(1-z)]\); transforming produces
+the derivative of \(\frac{40z}{(K^2+400)[(K^2+400)(1+z^2)-2(K^2-400)z]}\),
+which accounts for division by \(j+1\).
+
+Write the combined transfer transform divided by \(4\pi\) as
+\(V(K^2)/U(K^2)\), \(U(y)=(y+400)^{26}\).
+Clearing the positive denominator of
+\((\widehat f-\widehat W)s^2/(4\pi)\) for \(X>0\) leaves
+\[
+ (M D_q-XN_q)U(s^2X)-M s^2X D_q V(s^2X).
+\]
+All non-Coulomb denominator factors are positive on the closed
+ray, since \(a>0\). The degree-181 polynomial above is nonnegative:
+the certificate substitutes \(X=512t/(1-t)\), multiplies by
+\((1-t)^{181}\), and bisects the Bernstein coefficients at half
+intervals until all are nonnegative (233 leaves). Explicitly,
+for degree \(n\) and coefficients \(a_i\) in increasing powers
+the initial coefficients are \(512^ia_i/\binom ni\);
+adjacent averages give the two child arrays along the edges of
+the subdivision triangle. Nonnegativity follows from that of
+the Bernstein basis, including the endpoints.
+
+At infinity \(B(0)=1\) cancels the leading \(4\pi/K^2\) term,
+leaving \(O(K^{-4})\) by the rational formulas. At zero,
+\(\widehat\psi=O(K^4)\), so \(1-\widehat\psi\) tends to one,
+not zero. The remaining \(O(K^{-2})\) singularity is integrable
+in three dimensions. Fourier inversion therefore yields a finite
+continuous kernel, agreeing with \(F\) also at zero by continuity,
+and
+\[
+ D_F(\mu,\mu)=(2\pi)^{-3}\int
+ (1-\widehat\psi)(\widehat f-\widehat W)|\widehat\mu|^2\,dk\ge0 .
+\]
+Here the transform of \(v\) follows by taking the distributional
+limit of \(4\pi/(K^2+\epsilon^2)\) for \(e^{-\epsilon r}/r\).
+The Yukawa transforms are dominated by \(4\pi/K^2\) against
+Schwartz tests, so no atom at zero is introduced. At each fixed
+\(N\), \(|\widehat\mu|\le2N\) and \(\widehat F\in L^1\)
+justify the preceding interchange. In particular
+\[
+ \tfrac12D_F(\mu,\mu)=\sum_{i<j}F(r_{ij})+\tfrac N2F(0)
+ -D_F(n,b)+\tfrac12D_F(b,b).
+\]
+For distinct sites we thus have the finite identity
+\begin{equation}\label{eq:neutral-identity}
+ E_v=\sum_{i<j}q_*(r_{ij})-D_{q_*}(n,b)+\tfrac12D_{q_*}(b,b)
+ -\tfrac N2F(0)+\tfrac12D_F(\mu,\mu).
+\end{equation}
+Only the regular diagonal is subtracted; \(q_*(0)\) is never used.
+
+\subsection{Self energy and the spatial envelope}
+For a radial average against the signed measure \(\psi\), denote the
+radius by \(t\) and a fixed axial projection by \(z\). For each pair
+of balls of radii \(a,b\) put \(l=|a-b|\), \(d=a+b\).
+Their radial convolution density, obtained by integrating the two
+intersection caps, is
+\[
+ \begin{cases}
+ 3t^2/\max(a,b)^3,&0\le t<l,\\
+ 3t(d-t)^2(t^2+2dt-3l^2)/(16a^3b^3),&l\le t\le d,\\
+ 0,&t>d.
+ \end{cases}
+\]
+Thus all moments are rational. For \(r>.64\), angular integration
+by substituting the particle distance gives
+\[
+ r(g*\psi)(r)=\int (r+z)g(r+z)\,d\psi,\quad
+ \int z^j\,d\psi=
+ \begin{cases}0& j\text{ odd},\\
+ \int t^j\,d\psi/(j+1)&j\text{ even}.
+ \end{cases}
+\]
+At the origin use \(g(t)\), not \(g(z)\).
+By zero mass and Newton's formula, average the difference
+\(1/\max(r,t)-1/r\) against \(\psi\) to obtain \(v*\psi\).
+The difference vanishes for \(r\ge t\), and integrates over space
+to \(-2\pi t^2/3\); the second-moment cancellation thus gives
+\(\int v*\psi=0\) without subtracting divergent integrals.
+Also \(\int q_s*\psi=\int W*\psi=0\) by zero mass. The short kernel has finite absolute first
+moment by exponential decay and local integrability. Its cost is
+\begin{align*}
+ C_{\rm ker}&=\tfrac12(F(0)+\textstyle\int q_*)\\
+ &=\tfrac12\left[-sB'(0)-(f*\psi)(0)
+ +\frac{4\pi N_q(0)}{s^2M D_q(0)}
+ +\int W-W(0)+(W*\psi)(0)\right].
+\end{align*}
+The transfer volume uses \(4\pi(j+2)!/20^{j+3}\) for
+\(r^je^{-20r}\). For \((f*\psi)(0)\), the origin calculation
+expands \(1-B(sr)\) through degree 335 before division by \(r\),
+apart from the rate 658 term. For each polynomial factor of degree
+at most 144 the first omitted exponential power is at least 192.
+With \(y=33s(.64)\), bound the error by the sum of absolute
+polynomial majorants at \(s(.64)\) times
+\(4y^{192}/[.64\cdot192!(1-y/193)]\); division is valid termwise
+since every omitted power is positive after division. For rate
+\(a=658s\) use the endpoint primitive
+\(\int_t^\infty u^je^{-au}du=\frac{j!e^{-at}}{a^{j+1}}\sum_{i=0}^j(at)^i/i!\).
+Enclose the exponential by adjacent alternating partial sums at
+\(at/512\) and nine outward squares. For \(\pi\) use alternating
+series in \(16\arctan(1/5)-4\arctan(1/239)\).
+
+For both the transfer and the projected terms below,
+the calculation integrates \(Z^j e^{(-a+i b')Z}\) with
+\(Z=t,z\) or \(sz\), truncating the exponential at order 340.
+For \(Y=.64(a+|b'|)\) the component error is at most
+\(4Y^{341}/[341!(1-Y/342)]<10^{-178}\) for the rates used here
+(not 658). Thus a floored scaled result \(m\) encloses the true component
+between \((m-1)10^{-178}\) and
+\((m+2)10^{-178}\). The resulting cost satisfies
+\[
+ 10^{24}C_{\rm ker}\in
+ [1447575668632805611751192,1447575668632805611751193].
+\]
+
+\paragraph{Why the signed remainder matters.}
+The radial kernel \(F\) is continuous and of positive type by Fourier
+inversion above, and \(q_*=v-F\) is integrable by the estimates below.
+If \(q_*\) were nonnegative off zero, then \(F\in\mathcal F\) and
+\(J(F)=C_{\rm ker}<1.448091799880\), contradicting
+Proposition~\ref{prop:pure-floor}. Thus \(q_*\) is negative somewhere.
+It is positive near zero since \(F\) is bounded there. The geometric
+prices in Section~\ref{sec:pair-prices} control the negative
+contributions in the pair sum.
+
+The spatial comparisons used in Section~\ref{sec:real-credits} are obtained
+as follows. Subtracting the projected transfer from the original
+one gives \(r e^{20r}A(r)\) as a degree-25 polynomial. Lower its
+coefficients using the preceding moment enclosures, translate by
+\(.68\), and use the same ray test with scale 2 (seven leaves). Thus \(A(r)\ge0\) for \(r\ge.68\).
+For \(x\ge x_0=.68269\), the polynomial minorant gives
+\[
+ q_*(r)-A(r)\ \ge\ \frac{s}{Mx}
+ \left[e^{-33x}\sum_{i=0}^{144}P_i^*x^i+ p_*e^{-\beta x}\right].
+\]
+Indeed, with \(Z=sz\) write \(m_j(a,b')=\int Z^j
+ e^{(-a+i b')Z}\,d\psi\). If \(d_i\) are ordinary coefficients
+of \(\sum c_jL_j(66x)\), take \(P_i^*\) by rounding
+\(d_i-\sum_{j\ge i}\binom ji d_j m_{j-i}(33,0)\)
+downward to multiples of \(10^{-100}\) after interval evaluation.
+For the slow term take a lower bound on \(p(1-m_0(\beta,0))\)
+less a reserve of at least
+\(4h u(1+658u)e^{-658u+\beta x_0}\), \(u=x_0-.64s\),
+using a lower Taylor sum for the reciprocal exponential's
+denominator. This gives \(p_*>0\). The reserve pays the entire
+shifted fast term since \((658-\beta)u>2\) makes its majorant
+decreasing both in the shifted distance at fixed \(x\) and along
+the left endpoint \(x-.64s\).
+
+Finally, take \(J_0,J_1,J_2\) bounding \(|m_j(14,0)|\) and
+\(Z_0,Z_1\) bounding \(|m_j(14,10)|\) by the sum of absolute
+component bounds. After division by \(x(1+14x)e^{-14x}\)
+and removal of the positive weight \(w\), the modulation remaining
+is at least
+\[
+ \frac14-\frac1{10x}
+ -\frac14\left[J_0+\left(\frac1x+\frac{14}{1+14x}\right)J_1
+ +\frac{14J_2}{x(1+14x)}\right]
+ -\frac{Z_0+14Z_1/(1+14x)}{10x}.
+\]
+This follows by expanding the translated polynomial and bounding
+the imaginary part by the modulus. The expression increases and is
+above \(.0698\) at \(x_0\), so the modulation may be discarded.
+
+\subsection{Surface estimates for the full neutral system}
+Take a full-space minimizer. Section~\ref{sec:bulk-stability} gives
+confinement in the closed cube and global separation \(.68\).
+Write \(I_d\) for the sites of depth at least \(d\), and \(I=I_7\).
+For \(\rho_p=.34\), put
+\[
+ V_p=\tfrac{4\pi}3\rho_p^3,\qquad
+ B_p=6(1+2\rho_p)^2/V_p.
+\]
+The disjoint open \(\rho_p\)-balls of sites of depth at most \(d\)
+lie in six slabs, each of volume at most
+\((d+2\rho_p)(L+2\rho_p)^2\). As \(L\ge1\), this gives
+\begin{equation}\label{eq:depth-count}
+ N-|I_d|\le B_p(1+d)L^2\qquad(d\ge0),
+\end{equation}
+even if no site survives.
+
+Set \(\mathcal J_m=\int |y|^m|q_*(y)|\,dy\) for \(m=0,1\).
+Both are finite: \(q_*=v-F\) is locally integrable, and outside
+radius \(.64\) the compactly supported \(v*\psi\) vanishes,
+leaving polynomially bounded factors times decaying exponentials.
+On translating by \(y\), at most \(B_p(1+|y|)L^2\) sites escape.
+The lost volume is
+\(N-\prod_{\ell=1}^3(L-|y_\ell|)_+\le \sqrt3 |y| L^2\),
+by the union bound on face strips. Integrating these two losses
+against \(|q_*|\) gives, without a sign assumption,
+\begin{align*}
+ \left|D_{q_*}(n,b)-N\int q_*\right|
+ &\le B_p(\mathcal J_0+\mathcal J_1)L^2,\\
+ \left|D_{q_*}(b,b)-N\int q_*\right|
+ &\le \sqrt3\,\mathcal J_1 L^2 .
+\end{align*}
+The signs in \eqref{eq:neutral-identity} therefore give a volume
+term \(-N\int q_*/2\) in addition to \(-NF(0)/2\).
+
+For integer \(j\ge0\), put
+\(H_j=\sup_{\max(.68,j)\le r\le j+1}|q_*(r)|\).
+Packing the disjoint balls of neighbors at distances in
+\([j,j+1)\) into the corresponding thickened annulus bounds the
+absolute off-diagonal sum at each site by
+\[
+ \mathcal P_{\rm pack}=\sum_{j\ge0}H_j
+ \frac{(j+1+\rho_p)^3-(j-\rho_p)_+^3}{\rho_p^3}<\infty .
+\]
+Exponential decay beats this quadratic shell count. Deleting
+all pairs meeting the complement of \(I\) thus loses at most
+\(8B_p\mathcal P_{\rm pack} L^2\), counting twice only in an upper bound
+for the absolute loss. Take
+\begin{equation}\label{eq:surface-constant}
+ K_0=B_p(\mathcal J_0+\mathcal J_1)
+       +\tfrac{\sqrt3}2\mathcal J_1+8B_p\mathcal P_{\rm pack} .
+\end{equation}
+The stronger interior separation gives \(r>.683\) on \(I\),
+hence \(sr>.68269\), unlike the global separation alone.
+
+With the ordered prices of Section~\ref{sec:pair-prices} (ordinary entries
+stored in the certificate tables as integer multiples of \(1/320\),
+five-tier price in physical length), put
+\[
+ S(r)=q_*(r)-\frac{s}{M}
+ \left(\sum_j w_jP_j(sr)+uP_5(r)\right).
+\]
+Use the 425 positive ordinary weights and the additional weight \(u\)
+from Appendix~\ref{sec:replay}. All unlisted weights vanish.
+Only the tabulated price numerators are divided by 320.
+Neither the integer charge \(k_j\) in \eqref{eq:ordered-price}
+nor the integer multiplier \(w_j\) carries a factor of 320.
+Thus \(\sum_j k_jw_j\) is integral, while the event table stores
+\(G(x)=320\sum_j w_jP_j(x)\).
+Sum the directed price inequalities with these weights.
+The aggregate bill is nonnegative, so replacing \(|I|\) by \(N\)
+only weakens the lower bound. Converting ordered pairs to unordered
+pairs once gives the base cost
+\[
+ C_0=C_{\rm ker}+\frac{s}{2M}
+ \left(\sum_j k_jw_j+181.9636u\right).
+\]
+Dropping the nonnegative full-field term in
+\eqref{eq:neutral-identity} now yields
+\begin{equation}\label{eq:finite-base}
+ E_N\ge -NC_0+\sum_{\substack{i<j\\i,j\in I}} S(r_{ij})-K_0L^2 .
+\end{equation}
+The witness gives the following two integers:
+\[
+ \sum_j k_jw_j=925890546976162116964,\qquad
+ u=169235694070419296.
+\]
+For the sum retain the tighter working interval
+\[
+ 1447575668632805611751192689811
+ \le 10^{30} C_{\rm ker}\le
+ 1447575668632805611751192689813 .
+\]
+The rational kernel calculation also fits inside these bounds
+when enclosed at 36 decimal places. Add the exact bill to the
+working bounds before rounding outwards.
+Using the displayed 24-place kernel ceiling as input would
+overshoot the next upper endpoint. The result is
+\[
+ 10^{24} C_0\in
+ [1448053927468053081215646,1448053927468053081215647].
+\]
+No bulk subset was assigned its own neutral background.

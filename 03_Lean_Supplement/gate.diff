@@ -1,0 +1,28 @@
+--- original
++++ corrected
+@@ -46,12 +46,20 @@
+   for n,lst in pairs:
+    need({s.strip() for s in lst.split(',') if s.strip()}<={'propext','Classical.choice','Quot.sound'},'axiom '+n)
+   for marker in re.findall(r'logInfo m!"(R[0-9]+_[A-Z0-9_]+PASS)',src):need(marker in out,'missing Lean success record '+marker)
+-  if source.name=='FastAudit133.lean':need('R133_FAST_AXIOM_UNION_PASS '+str(len(names)) in out,'Fast audit count')
++  if source.name=='FastAudit133.lean' or 'AXIOMS_UNION_PASS' in src:
++   fast=source.name=='FastAudit133.lean'
++   tag='R'+re.search(r'[0-9]+',source.stem)[0]
++   body=src.split('let ns :=' if fast else 'let entries',1)[1].split(']',1)[0]
++   entries=re.findall(r'\x60\x60([\w.\u0080-\uffff\x27]+)',body)
++   inventory=(json.loads(source.with_name('fast_inventory133.json').read_bytes()) if fast else
++              re.findall(r'^\s*-- '+tag+r'_AUDIT_NAME (\S+)\s*$',src,re.M))
++   need(entries and entries==inventory and len(set(entries))==len(entries),'source union inventory')
++   need(set(names)<=set(entries),'printed outside union')
++   marker=tag+('_FAST_AXIOM_UNION_PASS' if fast else '_AXIOMS_UNION_PASS')
++   need(re.findall(r'^'+marker+r' (\d+)\s*$',out,re.M)==[str(len(entries))],'union census')
++   if not fast:
++    need(Counter(re.findall(r'^'+tag+r'_AXIOMS_OK (\S+)\s*$',out,re.M))==Counter(entries),'union names')
+   if source.name=='Contract159.lean':need(src.count('fail_if_success')==69,'missing signature mutations')
+-  if 'AXIOMS_UNION_PASS' in src:
+-   tag='R'+re.search(r'[0-9]+',source.stem)[0]
+-   need(tag+'_AXIOMS_UNION_PASS '+str(len(names)) in out,'union census')
+-   if tag+'_AXIOMS_OK' in src:need(Counter(re.findall(r'^'+tag+r'_AXIOMS_OK (\S+)\s*$',out,re.M))==Counter(names),'union names')
+ def execute(c,root,r76,ml,obj,logs,env,lean,record):
+  source=root/c['source']
+  need(sh(source)==c['sha256'],'source changed '+str(source))

@@ -1,0 +1,88 @@
+diff -ru audit164/evidence164.py audit164b/evidence164.py
+--- audit164/evidence164.py	2026-12-18 08:13:35.088594281 +0800
++++ audit164b/evidence164.py	2026-12-18 16:58:34.324753402 +0800
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ 
+ BASE = Path(__file__).resolve().parent
+-R160 = '1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129'
++R160 = 'e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae'
+ CHECKS = 'f57fcddc4f745ac8c0f84338f381a9f6bfb27032016dba5e98a4a6beca4f8544'
+ 
+ def need(ok, msg):
+diff -ru audit164/lanes/SA1/module164.py audit164b/lanes/SA1/module164.py
+--- audit164/lanes/SA1/module164.py	2026-12-18 08:13:35.111382952 +0800
++++ audit164b/lanes/SA1/module164.py	2026-12-18 16:58:34.325895644 +0800
+@@ -4,7 +4,7 @@
+ HERE=Path(__file__).resolve().parent
+ PLAN='c6c79bb4347638c791e4271e7c00a8ea23ecefaa0756dd507b6a7e04441131c9'
+ OVER='ac232bd74cc7b13e45f7c9b52a55d133bb0d2b5304c5b2ad65f4cdc3e12325a2'
+-R160='1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129'
++R160='e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae'
+ TSV='0e26bdde649f37781375b60819b98efedb429f5ae0dce56d4da68d03830a08ed'
+ def require(v,m):
+     if not v: raise ValueError(m)
+diff -ru audit164/lanes/SA2/attribution.py audit164b/lanes/SA2/attribution.py
+--- audit164/lanes/SA2/attribution.py	2026-12-18 08:13:35.139722219 +0800
++++ audit164b/lanes/SA2/attribution.py	2026-12-18 16:58:34.325724112 +0800
+@@ -14,7 +14,7 @@
+     print('SA2_FIXTURE_PASS 6 synthetic cases')
+ def audit(a,b):
+     files=[Path(a),Path(b)]
+-    pins=['1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129','81e566a640d1d9fd526b373fa251332fb89700cb61326114a176486da81d02ac']
++    pins=['e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae','81e566a640d1d9fd526b373fa251332fb89700cb61326114a176486da81d02ac']
+     for f,p in zip(files,pins): require(H(f.read_bytes())==p,'archive '+str(f))
+     with zipfile.ZipFile(a) as z:
+         checks=json.loads(z.read('cold160/checks.json'))['checks']
+diff -ru audit164/lanes/SA3/check164.py audit164b/lanes/SA3/check164.py
+--- audit164/lanes/SA3/check164.py	2026-12-18 08:13:35.157430260 +0800
++++ audit164b/lanes/SA3/check164.py	2026-12-18 16:58:34.325153697 +0800
+@@ -4,7 +4,7 @@
+ from pathlib import Path, PurePosixPath as P
+ PIN='f57fcddc4f745ac8c0f84338f381a9f6bfb27032016dba5e98a4a6beca4f8544'
+ TABLE='0e26bdde649f37781375b60819b98efedb429f5ae0dce56d4da68d03830a08ed'
+-R160='1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129'
++R160='e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae'
+ JSEP=b'\n-- stderr --\n'
+ 
+ def must(b,msg):
+diff -ru audit164/lanes/SA4/roots164.py audit164b/lanes/SA4/roots164.py
+--- audit164/lanes/SA4/roots164.py	2026-12-18 08:13:35.180380112 +0800
++++ audit164b/lanes/SA4/roots164.py	2026-12-18 16:58:34.325439771 +0800
+@@ -1,7 +1,7 @@
+ """Supplemental root-evidence reader. Never runs Lean or opens any object file."""
+ import argparse, collections as co, hashlib, json, re, sys, zipfile
+ from pathlib import Path
+-R160='1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129'
++R160='e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae'
+ ROOTS=tuple('Jellium.R160.'+n+'160' for n in ('physical_exact','physical_decimal','strict_separation','quantitative_separation','all_screen_floor'))
+ MAP=('PHYS24','PHYS12','STRICT','GAP','FLOOR')
+ WANTED=('p13 : PaperMax159 (by decide : 2 ≤ 13) u13','p14 : PaperMax159 (by decide : 2 ≤ 14) u14','s13 : Source13_159 (paperAngle159 (by decide : 2 ≤ 13) u13)','s14 : MT14_159 (paperAngle159 (by decide : 2 ≤ 14) u14)')
+diff -ru audit164/lanes/SA5/receipt164.py audit164b/lanes/SA5/receipt164.py
+--- audit164/lanes/SA5/receipt164.py	2026-12-18 08:13:35.198807847 +0800
++++ audit164b/lanes/SA5/receipt164.py	2026-12-18 16:58:44.323677407 +0800
+@@ -2,10 +2,10 @@
+ import argparse, hashlib, json, math, os, re, stat, sys, zipfile
+ from pathlib import Path
+ from collections import Counter
+-R160='1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129'
++R160='e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae'
+ R161='e7592adccfb1a3beb5c8a8a8af6b1024a65258e0621498adb5f3c306593ff9c6'
+ PLAN='c6c79bb4347638c791e4271e7c00a8ea23ecefaa0756dd507b6a7e04441131c9'
+-INPUTS='d7d881bab44ef1579a380297a912cd34240d26fe7f66b0ee7ff997aae1b0adf7'
++INPUTS='1cb454f9581458bfcafafa7475935e420b5d3e0874670012e22e09e6b9454139'
+ CHECKS='f57fcddc4f745ac8c0f84338f381a9f6bfb27032016dba5e98a4a6beca4f8544'
+ STAGES=('assemble159','historical','coverage','checks_preflight','compile','checks')
+ MARKERS=('R159_ASSEMBLY_PASS','R159_SOURCE_PREFLIGHT_PASS','R160_COVERAGE_PASS','CHECKS160_PREFLIGHT_PASS','COMPILE_COMPLETE','CHECKS160_FULL_PASS')
+diff -ru audit164/lanes/SA6/suite164.py audit164b/lanes/SA6/suite164.py
+--- audit164/lanes/SA6/suite164.py	2026-12-18 08:13:35.217161433 +0800
++++ audit164b/lanes/SA6/suite164.py	2026-12-18 16:58:34.325305070 +0800
+@@ -4,7 +4,7 @@
+ 
+ PINS={'checks':'f57fcddc4f745ac8c0f84338f381a9f6bfb27032016dba5e98a4a6beca4f8544',
+       'plan':'c6c79bb4347638c791e4271e7c00a8ea23ecefaa0756dd507b6a7e04441131c9',
+-      'r160':'1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129'}
++      'r160':'e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae'}
+ def need(cond,msg):
+     if not cond: raise ValueError(msg)
+ def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()

@@ -1,0 +1,133 @@
+{"argv": ["/usr/bin/unshare", "-Urn", "--", "/home/jelreview/public/lean-4.16.0-linux/bin/lean", "-s262144", "-j2", "Contract160.lean"], "cwd": "/home/jelreview/full18b/source/cold160", "exit": 0, "sha256": "b4a4430bf65e8532069e00a0d5ad529e8bd2fcd948351091a5c74f2a3b1a82d4"}
+e_Jel132 : EReal
+Optimal142 13 : ℝ → Prop
+Optimal142 14 : ℝ → Prop
+Contact13_142 : ℝ → Prop
+FaceData142 : ℝ → (ℝ → ℝ) → ℝ → ℝ → Prop
+Screen143 : (Space86 → ℝ) → Prop
+J143 : (Space86 → ℝ) → ℝ
+actual_dual158 : Dual143 actualWitness143
+@actual_floor158 : ∀ {f : Space86 → ℝ}, Screen143 f → 1448091799880 / 10 ^ 12 ≤ J143 f
+separation_gap143 : 1448091799880 / 10 ^ 12 - 1448053927420 / 10 ^ 12 = 37872460 / 10 ^ 12
+@thermo_lower_contact_exact142 : ∀ {δ13 δ14 a b : ℝ},
+  Optimal142 13 δ13 →
+    Optimal142 14 δ14 →
+      Contact13_142 (cos δ13) →
+        FaceData142 (arccos (cos δ14 / (1 + cos δ14))) (rho142 (cos δ14)) a b →
+          ↑(-1448053927419448491963052 / 10 ^ 24) ≤ e_Jel132
+@thermo_lower_contact_decimal142 : ∀ {δ13 δ14 a b : ℝ},
+  Optimal142 13 δ13 →
+    Optimal142 14 δ14 →
+      Contact13_142 (cos δ13) →
+        FaceData142 (arccos (cos δ14 / (1 + cos δ14))) (rho142 (cos δ14)) a b → ↑(-1448053927420 / 10 ^ 12) ≤ e_Jel132
+@separation_strict158 : ∀ {δ13 δ14 a b : ℝ},
+  Optimal142 13 δ13 →
+    Optimal142 14 δ14 →
+      Contact13_142 (cos δ13) →
+        FaceData142 (arccos (cos δ14 / (1 + cos δ14))) (rho142 (cos δ14)) a b →
+          ∀ {f : Space86 → ℝ}, Screen143 f → ↑(-J143 f) < e_Jel132
+@separation_gap158 : ∀ {δ13 δ14 a b : ℝ},
+  Optimal142 13 δ13 →
+    Optimal142 14 δ14 →
+      Contact13_142 (cos δ13) →
+        FaceData142 (arccos (cos δ14 / (1 + cos δ14))) (rho142 (cos δ14)) a b →
+          ∀ {f : Space86 → ℝ}, Screen143 f → ↑(-J143 f + 37872460 / 10 ^ 12) ≤ e_Jel132
+@PaperMax159 : {n : ℕ} → 2 ≤ n → (Fin n → Space86) → Prop
+Source13_159 : ℝ → Prop
+MT14_159 : ℝ → Prop
+@paper_optimal159 : ∀ {n : ℕ} {h : 2 ≤ n} {u : Fin n → Space86}, PaperMax159 h u → Optimal142 n (paperAngle159 h u)
+@map13_159 : ∀ {δ : ℝ}, Optimal142 13 δ → Source13_159 δ → Contact13_142 (cos δ)
+@map14_159 : ∀ {δ : ℝ},
+  Optimal142 14 δ → MT14_159 δ → ∃ a b, FaceData142 (arccos (cos δ / (1 + cos δ))) (rho142 (cos δ)) a b
+@mapped_inputs159 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) →
+          let δ13 := paperAngle159 ⋯ u13;
+          let δ14 := paperAngle159 ⋯ u14;
+          ∃ a b,
+            Optimal142 13 δ13 ∧
+              Optimal142 14 δ14 ∧
+                Contact13_142 (cos δ13) ∧ FaceData142 (arccos (cos δ14 / (1 + cos δ14))) (rho142 (cos δ14)) a b
+@physical_exact159 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) → ↑(-1448053927419448491963052 / 10 ^ 24) ≤ e_Jel132
+@physical_decimal159 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) → MT14_159 (paperAngle159 ⋯ u14) → ↑(-1448053927420 / 10 ^ 12) ≤ e_Jel132
+@strict_separation159 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) → ∀ {f : Space86 → ℝ}, Screen143 f → ↑(-J143 f) < e_Jel132
+@quantitative_separation159 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) → ∀ {f : Space86 → ℝ}, Screen143 f → ↑(-J143 f + 37872460 / 10 ^ 12) ≤ e_Jel132
+@all_screen_floor159 : ∀ {f : Space86 → ℝ}, Screen143 f → 1448091799880 / 10 ^ 12 ≤ J143 f
+@physical_exact160 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) → ↑(-1448053927419448491963052 / 10 ^ 24) ≤ e_Jel132
+@physical_decimal160 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) → MT14_159 (paperAngle159 ⋯ u14) → ↑(-1448053927420 / 10 ^ 12) ≤ e_Jel132
+@strict_separation160 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) → ∀ {f : Space86 → ℝ}, Screen143 f → ↑(-J143 f) < e_Jel132
+@quantitative_separation160 : ∀ {u13 : Fin 13 → Space86} {u14 : Fin 14 → Space86},
+  PaperMax159 ⋯ u13 →
+    PaperMax159 ⋯ u14 →
+      Source13_159 (paperAngle159 ⋯ u13) →
+        MT14_159 (paperAngle159 ⋯ u14) → ∀ {f : Space86 → ℝ}, Screen143 f → ↑(-J143 f + 37872460 / 10 ^ 12) ≤ e_Jel132
+@all_screen_floor160 : ∀ {f : Space86 → ℝ}, Screen143 f → 1448091799880 / 10 ^ 12 ≤ J143 f
+R160_TYPE_TREE_MATCH Jellium.R160.physical_exact160
+R160_TYPE_TREE_MATCH Jellium.R160.physical_decimal160
+R160_TYPE_TREE_MATCH Jellium.R160.strict_separation160
+R160_TYPE_TREE_MATCH Jellium.R160.quantitative_separation160
+R160_TYPE_TREE_MATCH Jellium.R160.all_screen_floor160
+R160_CONTRACT_PATH Jellium.R160.physical_exact160 -> Jellium.R159.physical_exact159
+R160_CONTRACT_PATH Jellium.R160.physical_exact160 -> Jellium.R159.mapped_inputs159
+R160_CONTRACT_PATH Jellium.R160.physical_exact160 -> Jellium.R159.paper_optimal159
+R160_CONTRACT_PATH Jellium.R160.physical_exact160 -> Jellium.R159.map13_159
+R160_CONTRACT_PATH Jellium.R160.physical_exact160 -> Jellium.R159.map14_159
+R160_CONTRACT_PATH Jellium.R160.physical_exact160 -> Jellium.R142.thermo_lower_contact_exact142
+R160_CONTRACT_PATH Jellium.R160.physical_decimal160 -> Jellium.R159.physical_decimal159
+R160_CONTRACT_PATH Jellium.R160.physical_decimal160 -> Jellium.R159.mapped_inputs159
+R160_CONTRACT_PATH Jellium.R160.physical_decimal160 -> Jellium.R159.paper_optimal159
+R160_CONTRACT_PATH Jellium.R160.physical_decimal160 -> Jellium.R159.map13_159
+R160_CONTRACT_PATH Jellium.R160.physical_decimal160 -> Jellium.R159.map14_159
+R160_CONTRACT_PATH Jellium.R160.physical_decimal160 -> Jellium.R142.thermo_lower_contact_decimal142
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R159.strict_separation159
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R159.mapped_inputs159
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R159.paper_optimal159
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R159.map13_159
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R159.map14_159
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R142.thermo_lower_contact_decimal142
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R158.actual_dual158
+R160_CONTRACT_PATH Jellium.R160.strict_separation160 -> Jellium.R158.separation_strict158
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R159.quantitative_separation159
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R159.mapped_inputs159
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R159.paper_optimal159
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R159.map13_159
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R159.map14_159
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R142.thermo_lower_contact_decimal142
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R158.actual_dual158
+R160_CONTRACT_PATH Jellium.R160.quantitative_separation160 -> Jellium.R158.separation_gap158
+R160_CONTRACT_PATH Jellium.R160.all_screen_floor160 -> Jellium.R159.all_screen_floor159
+R160_CONTRACT_PATH Jellium.R160.all_screen_floor160 -> Jellium.R158.actual_dual158
+R160_CONTRACT_PATH Jellium.R160.all_screen_floor160 -> Jellium.R158.actual_floor158
+R160_CONTRACT_PATH Jellium.R160.all_screen_floor160 -> Jellium.R144.weak_dual_all144
+R160_CONTRACT_PATH Jellium.R160.all_screen_floor160 -> Jellium.R150.actual_score150
+R160_CONTRACT_PASS 46 negative signatures
+
+-- stderr --

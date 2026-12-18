@@ -1,0 +1,60 @@
+\section{Introduction}
+Classical Jellium consists of point charges in a uniform neutralizing
+background. We use density one, potential \(1/r\) and one contribution
+per unordered pair. For a cube of volume \(N\) we minimize over all
+\(N\) sites in space and take the lower limit of the energies per particle as the integer
+volume tends to infinity. The estimates need no existence theorem for the thermodynamic limit.
+Lewin, Lieb and Seiringer \cite[Theorem~1]{LewinLiebSeiringer}
+identify this limiting energy per particle with the periodic Jellium
+and classical uniform electron gas energies. Combining their Theorem~1 with Eq.~(10) gives
+the direction \(e_{\rm Jel}\le e_{\rm BCC}\), quoting approximately
+\(-1.4442\). Section~\ref{sec:obstructions} gives a separate Ewald
+enclosure of the trial value near \(-1.4442307515\).
+Muratov and Novaga \cite[Theorem~1]{MN} report optimality of BCC
+among covolume-one Bravais lattices; their Eq.~(12) counts twice
+our energy. A lattice comparison does not settle the unrestricted
+minimum.
+
+For comparison, the classical ball bound of Lieb and Narnhofer
+\cite{LN} is \(e_{\rm Jel}\ge -\frac35(9\pi/2)^{1/3}\), about
+\(-1.45079\); see also \cite[Eq.~(17)]{FLS}.
+Two recent accounts in the same units report lower bounds of
+\(-1.448178733\) by shell smearing \cite[Result~2]{GSI} and
+\(-1.448128411828\) by a Laguerre--Gamma construction
+\cite[Theorem~1.3]{Eriksson}. They also describe obstructions,
+respectively for radial signed smearing measures of mass one, finite
+second moment and finite potential at zero, subject to spectral and
+potential inequalities \cite[Theorem~4 and Result~5]{GSI} and for
+a two-point cone with \(O(r^{-4})\) decay at infinity of the
+deficit and the analogous decay in frequency of the transform
+\cite[Definition~2.1 and Theorem~1.4]{Eriksson}.
+Our construction allows a signed pair remainder by using local
+geometric information.
+
+An earlier manuscript \cite{PriorScreen} already separated a physical
+bound from the optimum of pure radial screening. For real continuous
+radial positive-definite \(f\) on \(\mathbb R^3\) with integrable
+\(q=1/r-f\) nonnegative off the origin, the comparison cost is
+\(J(f)=(f(0)+\int_{\mathbb R^3}q)/2\). That manuscript compared the
+physical cost \(1.448089485043\) on integer side lengths with the
+floor \(1.448091799880\) for \(\inf_f J(f)\). We retain its dual
+witness and conservative floor, but obtain the physical cost
+\(1.448053927420\) for the lower limit over all integer volumes.
+Thus the guaranteed separation of the displayed endpoints increases
+from \(2{,}314{,}837\) to \(37{,}872{,}460\) units of \(10^{-12}\).
+The gain is entirely on the physical side.
+
+There are two distinct obstacles in improving a lower bound by
+screening. One must prove positivity of a full-field quadratic form
+without removing the background or making an assumption about the
+minimizer. One must also control the usable short-range pair remainder:
+a local bound at a star cannot simply be paid independently at every
+site if the sites reuse the same edges. We handle the first issue by
+an explicit signed filter with positive-type residual; the analytic
+bounds for the resulting origin and the radial tail are checked over
+the required domains. We handle the second by obtaining a bulk hard
+core from stability and tracking the directed incidence counts of
+each permitted price. A final proof of the real credits accounts
+separately for a volume-overlap deduction, a forced exterior annulus,
+and a shared-chord credit.
+

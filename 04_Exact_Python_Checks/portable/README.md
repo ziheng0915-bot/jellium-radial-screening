@@ -1,0 +1,5 @@
+R74 offline verification, Python 3.10+ standard library. Extract all files with no newline conversion into an empty directory. From this directory run:
+    python -I -S -B run_portable.py
+Do not use -O or -OO. No zip, historical run, package installation, network or manuscript build required.
+The inherited 26 R72 input hashes and all six R73 regressions are unchanged. The driver checks source hashes, then actually replays the mathematics. Mutations happen *after* the manifest gate in scratch copies and must fail for their intended reasons. The seven mutation children must exit 1; four additional rejections are caught internally; a separate tent-peak control is retained. Section 7 tests are method checks, not physical bound improvements. Success requires exit 0 and final R74_PORTABLE_PASS. Analytic proofs are not decided by this command.
+All Python child launches use -X utf8 -I -S -B, strict UTF-8 capture and parent output. A nested hostile-environment pipe probe exercises Unicode input, stdout, stderr and exact exit 37. This tests the transport mechanism, not native Windows compatibility; native Windows replay remains pending.

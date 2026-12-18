@@ -1,0 +1,38 @@
+[
+  {
+    "script": "tests/ledger_adjudication.py",
+    "markers": [
+      "R73_ROOT_LEDGER_PASS"
+    ]
+  },
+  {
+    "script": "tests/geometry.py",
+    "markers": [
+      "SA2_GEOMETRY_PASS"
+    ]
+  },
+  {
+    "script": "tests/certificate.py",
+    "markers": [
+      "R73_CERTIFICATE_PASS"
+    ]
+  },
+  {
+    "script": "tests/credits.py",
+    "markers": [
+      "R73_CREDITS_PASS"
+    ]
+  },
+  {
+    "script": "tests/literature_gates.py",
+    "markers": [
+      "SA5_GATES_PASS"
+    ]
+  },
+  {
+    "script": "tests/moment_adjudication.py",
+    "markers": [
+      "R73_MOMENT_INTEGRATION_PASS"
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "extras": "e6fa6f36e1751791ada1320bd5500e49a3ae7677fdcb62332c65e4d96b2b771e",
+  "lean_binary_sha256": "c1156e9f4acc159b36e18edf02b9dd8b1b6babdef6461c9c81851378ac854929",
+  "lean_version": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "mathlib_build_sha256": "172ae5b8b269ebc55704c6617d73025f29ec7a5624044a38a6de7d2e0f8fbd9e",
+  "mathlib_lock_sha256": "5611817a567bbf2439c725fea23b88151f1067e11665467a31818b67963c77a4",
+  "overlay119": {
+    "module": "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "olean": "15e0de100e92adb3f6aec11495001d40b4893920ba8221e1914583e83801350d",
+    "source": "2b1bd86d15cb1d4ca986cb57a32f5058637b4afc2f22ff910fe660895d13670e"
+  },
+  "public_packages": [
+    {
+      "oleans": "396f3a2b6afd3c572b49170a6ffdf02d8a5870776d7a20fea2c0173bf6aac60e",
+      "package": "plausible",
+      "rev": "1622a8693b31523c8f82db48e01b14c74bc1f155"
+    },
+    {
+      "oleans": "7fd2a5baec92e465d0d6905686c46074667d2d1c99bbbf15e67f23a303b03300",
+      "package": "LeanSearchClient",
+      "rev": "003ff459cdd85de551f4dcf95cdfeefe10f20531"
+    },
+    {
+      "oleans": "535083bcf8911988235a995cb2819fb4696ec38016e2f9e6cd53b9e575991251",
+      "package": "importGraph",
+      "rev": "1a6613663c3eb08c401ce0fd1a408412f2c2321e"
+    },
+    {
+      "oleans": "cc34857367f6442a8c0112e889cc650bc9e27a8af27bb3cab83ff256682e2cac",
+      "package": "proofwidgets",
+      "rev": "07f60e90998dfd6592688a14cd67bd4e384b77b2"
+    },
+    {
+      "oleans": "0f8c99184fb9cb75a3ef93feea6fb09c164a867cf29ac2aacf97e22103700e3d",
+      "package": "aesop",
+      "rev": "79402ad9ab4be9a2286701a9880697e2351e4955"
+    },
+    {
+      "oleans": "d48e565077f9f2251d63aa7528cea8e5de7942c9cff2870bb4555b6314ccb2f2",
+      "package": "Qq",
+      "rev": "f0c584bcb14c5adfb53079781eeea75b26ebbd32"
+    },
+    {
+      "oleans": "7f4f8bdf6ca8862786339df1345a159f796a9dfce0b020f80ad6d74ccf6981e1",
+      "package": "batteries",
+      "rev": "01006c9e86bf9e397c026fef4190478dd1fd897e"
+    },
+    {
+      "oleans": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "package": "Cli",
+      "rev": "0c8ea32a15a4f74143e4e1e107ba2c412adb90fd"
+    }
+  ],
+  "shared": {
+    "libInit_shared.so": "d99647d27cc5f73e579af37e9e0c750ea07a1a27dafd1cc12c35042aecd6dcbf",
+    "libLake_shared.so": "93d7543625b772fb9d1f0bda7da6020c90fccb2014f252f3caac651a939dd963",
+    "libleanshared.so": "fad7352c9b83bfee67423e3fecf1dfba039ecb3984cf1aa202ef1e659aca9a40",
+    "libleanshared_1.so": "d99647d27cc5f73e579af37e9e0c750ea07a1a27dafd1cc12c35042aecd6dcbf"
+  },
+  "std": "ed674c1e22522c6ff475d286b2cc4c4b6a57b2ed32cdf57144168c6b036d1307"
+}

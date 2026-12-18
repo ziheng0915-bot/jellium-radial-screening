@@ -1,0 +1,575 @@
+% Include with amsmath, amssymb and amsthm; assumes Section 4 precedes it.
+\section{Pair prices from neighbor geometry}
+\label{sec:pair-prices}
+
+Let \(I\) consist of the sites of depth at least \(7\) in
+Section~\ref{sec:bulk-stability}, or any subset of them. Physical distances are \(r\)
+and catalogue distances are \(x=sr\), where \(s=0.999824805135299337\).
+The weaker bulk premise \(r\ge0.68286\) already gives \(x>0.68269\);
+the global \(0.68\) core alone would not suffice. Throughout, a pair
+price \(P\) of constant \(k\) means the \emph{ordered} inequality
+\[
+  k\,|I|+\sum_{i,j\in I,\ i\ne j}P(r_{ij})\ge0 .
+  \tag{G1}\label{eq:ordered-price}
+\]
+A price tabulated in the scaled variable is evaluated at \(x=sr\).
+Signs of individual entries may be negative; coefficients multiplying
+certified prices are nonnegative. 
+
+\subsection{Two color accounts and their common survivor test}\label{sec:mt}
+
+\paragraph{Exact spherical constants.}
+For \(n=13,14\), among \(n\) unit directions in three dimensions
+some pair has scalar product at least \(h_n\), where
+\[
+ h_{13}=.542636486829,\qquad h_{14}=.563950300360.
+\]
+Repeated directions are harmless. For distinct directions use
+Theorem~1 and Figure~1 of each of
+\cite{MusinTarasov13,MusinTarasov14}: they identify the
+maximizer of the minimum angular distance on \(S^2\).
+We derive the algebraic constants rather than round a displayed
+angle. In each case write \(\delta\) for that optimal angle,
+\(w=\cos\delta\) and \(\alpha=\arccos(w/(1+w))\), the angle of
+an equilateral spherical triangle of side \(\delta\).
+Here \(0<w<1\): if all off-diagonal Gram entries were nonpositive,
+their squares would be at most their negatives, so the sum of all
+squares would be at most \(2n\), contradicting the rank-three
+lower bound \(n^2/3\).
+
+For thirteen points the remark following Figure~1 of
+\cite[p.~3, Remark, and p.~6 before Proposition~3.8]{MusinTarasov13}
+gives the following angle chain at the maximizing distance.
+Write \(\rho(v)=2\operatorname{arccot}(w\tan(v/2))\) with values in
+\((0,\pi)\) for \(0<v<\pi\). Then
+\[
+ u_5=\rho(\pi/2),\quad u_9=2\pi-2u_5,\quad u_{13}=\rho(u_9),
+ \quad \alpha+2u_{13}+\pi/2=2\pi .
+\]
+Since \(\tan(u_5/2)=1/w\), we have
+\(\tan(u_9/2)=-\tan u_5=2w/(1-w^2)\). Thus
+\[
+ t=\tan(3\pi/8-\alpha/4)=(1-w^2)/(2w^2).
+\]
+As \(\alpha>\pi/3\), \(t<\tan(7\pi/24)<3/2\), whence \(w>1/2\).
+With \(D=\sqrt{1+2w}=\cot(\alpha/2)\), doubling the angle gives
+\(2t(D-1)+(1-t^2)(D+1)=0\). Isolating \(D\) and squaring
+yields \(p_{13}(w)=0\), where the coefficients in ascending order are
+\[
+ (1,-8,-12,24,38,8,-12,-24,1).
+\]
+There is at most one such root in \((1/2,1)\):
+\((2+2v)^8p_{13}((1+2v)/(2+2v))\) has constant term
+\(-191\) and all other coefficients positive.
+
+For fourteen points, read the planar contact diagram in
+\cite[p.~3, Figure~1, right]{MusinTarasov14}. We use its cyclic
+face order at the maximizing distance. By irreducibility and the face
+rules on pp.~4 and 6 (Proposition~3.2(1--5)), the sectors at each
+vertex sum to \(2\pi\), with angles in \([\alpha,\pi)\) and triangle
+angles equal to \(\alpha\). Name the outer vertices
+\(L,T,R,B\) clockwise from the left. The two other neighbors of
+\(L\) are \(P,Q\) (upper, lower), completing a face \(LPXQ\)
+with fourth vertex \(X\). The remaining labels in
+Appendix~\ref{sec:replay} can be recovered successively from the
+triangles \(TAP,BQD\), the face \(TREA\), the triangle \(RFE\),
+the faces \(PAUX,XVDQ\) and the triangle \(EFY\). Let the angles at \(L\) in the exterior
+face and in \(LPXQ\) be \(a,b\). The rhombus rule of
+\cite[Proposition~3.2(5)]{MusinTarasov14} is that opposite
+angles coincide and consecutive angles are related by the decreasing
+involution \(\rho(v)=2\operatorname{arccot}(w\tan(v/2))\)
+on \((0,\pi)\). Indeed the diagonal bisects the two equal angles;
+the spherical right triangle at the intersection of diagonals gives
+the cotangent product \(w\). Put \(K=2\pi-2\alpha\).
+The other faces at \(L\) are two triangles, so \(a+b=K\).
+At \(T,B\) two triangles and the exterior angle \(\rho(a)\)
+leave \(K-\rho(a)\) for the rhombus incident to \(R\);
+at \(P,Q\) the corresponding angle is \(K-\rho(b)\) in the
+rhombus incident to \(X\). At each of \(R,X\) there is one triangle,
+the opposite angle from \(L\), and these two adjacent rhombus angles.
+Thus both \(v=a,b\) solve
+\[
+ v+2\rho(K-\rho(v))=2\pi-\alpha .
+\]
+Here \(w>.54\) by the thirteen-point result applied to any subset.
+For \(v\) between \(a,b\), put \(c=K-\rho(v)\). Both \(v,c\)
+are at least \(\alpha\) and less than \(\pi\): this follows at
+the endpoints by the face angles (a shorter diagonal than \(\delta\)
+is impossible), and between them by monotonicity.
+In fact \(c\ge K-\rho(\alpha)>0\), and
+\[
+ \cos(K-\rho(\alpha))=1-\frac{8w^2(1+2w)}{(1+w)^4}<1/5
+\]
+by substitution, since the fraction increases for \(.54\le w<1\).
+Using \(|\rho'(v)|=2w/(1+w^2+(1-w^2)\cos v)\) gives
+\[
+ |\rho'(v)|\ge2w/(1+w)>.70,\qquad
+ |\rho'(c)|\ge2w/(1.2+.8w^2)>.75 .
+\]
+Thus the derivative of the left side is
+\(1-2|\rho'(v)\rho'(c)|<0\), forcing \(a=b=\pi-\alpha\).
+It follows that \(\rho(c)=\pi/2\), so
+\(\cot(c/2)=w\) and \(\cot(\rho(a)/2)=w\sqrt{1+2w}\).
+Taking the cotangent of \((c+\rho(a))/2=\pi-\alpha\)
+gives \((1-w)\sqrt{1+2w}=2w^2\), hence
+\(p_{14}(w)=4w^4-2w^3+3w^2-1=0\).
+The latter polynomial is strictly increasing for \(w>0\).
+
+Finally \(p_n(h_n)p_n(h_n+2\cdot10^{-12})<0\) by exact
+substitution in both cases. Thus these
+strict gates use no decimal approximation to a theorem's angle.
+The external inputs are optimality and the numerical consequences
+of \cite{MusinTarasov13,MusinTarasov14} at \(\delta_n\), including our
+reading of Figure~1 of \cite{MusinTarasov14} as the 16-face list in
+Appendix~\ref{sec:replay}. The root isolations are derived here.
+\paragraph{Marking rules.}
+All distances up to the three-angle price are scaled, in units
+\(x=sr\).
+Set \(d=.68269\). Write \(G(a,b)\) for the unordered count in
+\([a,b)\), and \(O_e\) for the vertices whose distances to both
+ends of an unordered pair \(e\) belong to \([a,b)\).
+The parent data \((a,b,A,c,k,m,g)\) satisfy
+\(d<A<a<m\le b\), \(A<c\le g<b\).
+At each root score arms in \([a,m)\) twice and those in
+\([m,b)\) once. Thus the total is \(2[G(a,b)+G(a,m)]\).
+For each label with cutoff \(c\) or \(g\) count all common centers
+on edges below the cutoff, except that in a designated discount
+band \([U,c)\) or \([U,g)\), \(U>A\), count only dangerous
+centers: the arms there subtend cosine at least \(h_{k+1}\), and
+in the \(c\) discount they must both be inner.
+Denote the two counts by \(E_c,E_g\).
+
+An arm is called inner in the first interval and outer in the
+second. A pair here means two arms at the same root, and the
+length tested against a cutoff is the distance between their tips.
+Danger refers to the inclusive cosine test, whether or not
+a discount is active. For an inner pair below \(c\), mark one endpoint if dangerous or
+if neither discount applies at that length. Both labels pay one
+each time it is marked. For a pair involving an outer endpoint
+below \(g\), mark an outer endpoint if dangerous or if the \(g\)
+discount does not apply, paying one from \(g\). Delete the union.
+For \(k=12\) the survivors obey the \(h_{13}\) strict upper
+cosine test on inner-inner and inner-outer pairs, and the \(h_{14}\)
+test on outer-outer pairs. Indeed every unmarked exception passes
+the strict danger test; for lengths at least the requisite cutoff
+the cosine law has its maximum on the corner pairs of the two
+closed radial intervals (holding one radius fixed gives no interior
+maximum in the other). Direct substitution verifies these strict corner bounds.
+If there are \(i\) inner and \(j\) outer survivors, then
+\(i+j\le13\) and \(i+{\bf1}_{j>0}\le12\), so \(2i+j\le24\).
+For \(k=13\) we have \(m=b,c=g\), and only \(h_{14}\) is needed,
+giving score at most 26. Thus
+\[
+ 2[G(a,b)+G(a,m)]\le 2k|I|+E_c+E_g .
+\]
+The two labels are retained even when their cutoffs agree.
+
+\subsection{Reversing conflicts and the short-axis tariff}
+
+For an axis of length \(t\in[p,q]\) and cross distances in
+\([\ell,M]\), put \(W=M^2-\ell^2,\ L=\ell^2-q^2/4,\
+ H=M^2-p^2/4,\ V=(W/p)^2+W^2/(4L)\).
+With midpoint heights \(z\) and transverse radii \(\rho\), we have
+\(|z|\le W/(2t)<t\) and
+\(\ell^2-t^2/4\le\rho^2\le M^2-t^2/4\).
+Here \(W<2p^2,L>0\). For azimuth cosine \(\xi\) the squared
+distance is between \(2L(1-\xi)\) and \(V+2H(1-\xi)\).
+Where needed a sharper rule uses \(B=\rho_1^2+\rho_2^2\):
+\[
+ (\rho_1-\rho_2)^2+(z_1-z_2)^2
+ \le\epsilon(2H-B),\qquad \epsilon=W/(4L)+W/p^2 .
+\]
+Indeed the squared-radius difference in absolute value is bounded
+by both \(W\) and \(2H-B\); also
+\(H-\rho_i^2\ge p|z_i|\) and \(\sum |z_i|\le W/p\).
+Thus for \(\xi\ge x,\ \epsilon<1-x\) the squared distance is
+at most \(2H(1-x)\), strictly so when the upper arm cutoff is strict.
+
+For each account on a long axis \(A\le t<g\) below its cutoff,
+remove a vertex per conflict of length \(<A\) among the counted
+centers. The survivors number at most five: with
+\((\ell,M,p,q)=(a,b,A,g)\), six force an azimuth gap at most
+\(\pi/3\) and \(V+H<A^2\). To account for removals reverse about
+the short conflict \(f\). Each possible long axis is an unordered
+edge of length in \([A,g)\) on \(O_f\). Write \(n=|O_f|\),
+\(E\) for the number of such edges. Per account direct short
+occurrences plus reverse charges cost at most \(n+E\).
+With \((a,b,d,A)\) define
+\[
+ x=1-g^2/(2L),\quad y=1-(A^2-V)/(2H),\quad
+ z_0=1-(d^2-V)/(2H).
+\]
+Here \(-1<x<y<z_0<1\) and
+\(xy+\sqrt{(1-x^2)(1-y^2)}>z_0\).
+Two partners on the same side of one direction, with displacements
+in \([\arccos y,\arccos x]\), would have mutual cosine above
+\(z_0\), impossible. Hence \(E\le n\).
+
+For the sharper short counts put \(W=b^2-a^2<t^2\) and
+\(Z=W/(2t)\). If the azimuth cosine is at least \(h\ge0\),
+the maximum squared distance is bounded by the maximum of
+\(X+Y-2h\sqrt{XY}+(z+z')^2\) on the nine pairs of vertices
+\[
+ (X,z)\in\{(a^2-t^2/4,0),(b^2-t^2/4,0),
+             (b^2-(t/2+Z)^2,Z)\}.
+\]
+Indeed distance is separately convex in each radius. On a radial
+endpoint the squared radius plus squared height is affine on each
+half of the height range, and the radius is concave; hence a
+maximum occurs at an endpoint there as well. Opposite signs
+maximize the axial contribution. All three squared radii and \(Z\)
+decrease with \(t\); the transverse expression increases separately
+in \(X,Y\) since \(h^2<(a^2-A^2/4)/(b^2-A^2/4)\) in the tests.
+Circular pigeonhole and these tests at \(d,.920\) exclude
+eleven and ten points respectively, comparing to \(d^2\)
+with \(h\) a certified lower bound on the appropriate gap cosine.
+For \(1\le t<A\), the tests at 1 give all gaps \(>36^\circ\),
+edge gaps \(>60^\circ\), and edge minor arcs shorter than twice
+the minimum guaranteed gap. Specifically the general cosine cap
+\(z\) is chosen from \(.801,.795\) with \(x>2z^2-1\);
+use \(h=1/2\) for the edge test against \(A^2\).
+Thus each edge occupies a distinct cyclic gap for \(n\ge3\),
+and \(36n+24E<360,\ E\le n\) yield \(n+E\le11\);
+smaller graphs are immediate.
+
+Let \(S=G(a,b)+G(a,m)\). After all reversals let \(m_f\)
+bound the combined charges allocated to unordered pair \(f\).
+Divide \(2S\le2k|I|+\sum_f m_f\) by \emph{two}, obtaining
+\(0\le k|I|+\sum_f m_f/2-S\). Only now replace each unordered
+sum by half the ordered sum. Thus the coefficient is \(m_f/4\),
+and each negative interval contributes \(-1/2\). This gives
+the following price in \eqref{eq:ordered-price}:
+\[
+\begin{split}
+ &10{\bf1}_{[d,.920)}+9{\bf1}_{[.920,1)}+
+ \tfrac{11}{2}{\bf1}_{[1,A)}
+ +\tfrac54{\bf1}_{[A,c)}+\tfrac54{\bf1}_{[A,g)}\\
+ &\qquad-\tfrac12{\bf1}_{[a,b)}-\tfrac12{\bf1}_{[a,m)}
+ +\text{discounts and compensating fees}.
+\end{split}
+\]
+A long edge costs at most five per active account before
+discounting. The two labels together explain the short coefficient
+\((n+E)/2\). At \(A\) use the long, not the short, price.
+
+\subsection{A forced chord for each discounted label}
+
+For a dangerous occurrence on an axis of length \(t\ge U\) let
+\(h=h_{k+1}\), \(M=m\) for the \(c\) label and \(M=b\) otherwise.
+Both arms are strictly greater than
+\(\ell_*=hM+\sqrt{U^2-(1-h^2)M^2}\):
+the cosine-law upper bound on \(t^2\) is increasing in either
+arm since \(a>hM\). Set \(Z=(M^2-\ell_*^2)/(2U)<U/2\).
+In coordinates around the axis, the angle at the center has
+cotangent \((\rho^2+z^2-t^2/4)/(t\rho)\) by the dot and
+cross products. Since \(|z|<Z\) and \(t\ge U\), danger gives
+\[
+ \rho^2+Z^2-U^2/4>hU\rho/\sqrt{1-h^2}.
+\]
+Thus \(\rho>\lambda=\sqrt{M^2-(U/2+Z)^2}\), the positive root
+obtained at the limiting triangle with sides \(M,\ell_*,U\).
+For five survivors use the sharper rule above with \(p=U\),
+\(q\) the label cutoff, and \(\ell\le\ell_*\) the applicable
+arm floor below. Put \(x=1-A^2/(2H)\). The checks give
+\(\cos(2\pi/5)<x<1/2,\ \epsilon<1-x\). Each gap exceeds
+\(\alpha=\arccos x\). The largest gap lies in
+\([2\pi/5,2\pi-4\alpha)\subset(0,\pi)\), so its chord is in
+\([T,Y)\), where
+\[
+ T\le\lambda\sqrt{(5-\sqrt5)/2},\qquad
+ Y^2\ge16Hx^2(1-x^2).
+\]
+For the lower end use the pentagon angle and the radius floor.
+For the upper end the sharp rule now uses
+\(x'=\cos(2\pi-4\alpha)\le x\), \emph{not} the exclusion
+threshold \(x\). Indeed \(\epsilon<1-x\le1-x'\) and the gap
+cosine exceeds \(x'\), so the squared chord is strictly below
+\(2H(1-x')=16Hx^2(1-x^2)\).
+The two ends use downward and upward rounding, respectively. Any tied
+largest gap suffices. Hence in this band the per-label survivor
+charge five can be replaced by four plus a chord. Select only one
+such chord per axis per discounted label. Reversing about that
+chord gives one unordered edge joining the two original tips.
+If both labels select the same chord, it still carries two separate
+charges; see Appendix~\ref{app:active-geometry}.
+
+For the reverse count on a fixed chord use the preceding lens
+notation on slabs \([p,q]\) in its length, with arm range
+\([\ell,M_*]\) (replace \(M\) by \(M_*\)). Let \(u\) be the
+uniform lower bound for the original axis length \(t\).
+Put \(z=1-d^2/(2H)\), \(y=1-u^2/(2H)\). The sharper rule with
+\(\epsilon<1-z\) bounds all azimuth cosines by \(z\) and edge
+cosines by \(y\). Crucially, the original axis is dangerous at
+\emph{both} ends of the selected chord. Average
+\(t^2\le(1-h)(r_1^2+r_2^2)+h(r_1-r_2)^2\) over those ends to get
+\[
+ B\ge t^2/(1-h)-C,\quad
+ C=2(W/(2p))^2+q^2/2+h(M_*-\ell)^2/(1-h).
+\]
+With \(B_0=u^2/(1-h)-C\), a lower bound for the edge cosine is
+\(x=1-u^2/B_0\) if \(B_0>u^2\), and
+\(x=(B_0-u^2)/(2L)\) otherwise, using respectively
+\(2\rho_1\rho_2\le B\) and \(2\rho_1\rho_2\ge2L\).
+For the first case use that \(1-t^2/(t^2/(1-h)-C)\)
+is increasing in \(t\); for the second, \(B-t^2\ge B_0-u^2\)
+and a nonnegative numerator is already sufficient.
+Since \(z>0,\ x>2z^2-1\), each edge uses a distinct consecutive
+gap, with graphs on at most two vertices trivial.
+The verified bands for the number \(J\) of edges are
+\[
+\begin{array}{c|ccc|c|c}
+ &\ell&M_*&u&\text{internal cuts}&J\\ \hline
+ \text{ordinary}&1.120&1.173&1.0976&1.32,1.45&4,5,4\\
+ \text{wide}&1.099&1.190&1.0976&1.19,1.31,1.48&5,4,5,4\\
+ k=13&1.120&1.17965&1.071&1.23,1.38,1.50&5,4,5,4
+\end{array}
+\]
+The wide \(g\) row gives a general upper bound with \(M_*=1.190\)
+and first rate five. All nine active wide \(g\) columns satisfy
+\(b\le1.18745<1.1875\), so each uses the refinement \(M_*=1.1875\)
+and first rate four in Appendix~\ref{app:active-geometry}.
+For the ordinary and wide cases all graph gaps exceed \(1.11\)
+radians. In the ordinary and wide ranges seeking four, lower bounds on
+(general, graph) gaps are \((38^\circ,65^\circ)\) and
+\((.6745,1.122)\) respectively. Thus five graph gaps plus
+another are impossible. Five filling the circle are excluded by
+\(x>\cos(2\pi/5)\) on the low bands or
+\(y<\cos(2\pi/5)\) on the high bands. For \(k=13\) graph gaps
+exceed \(\pi/3\); use \((.691,1.121)\) and the low-band test
+on \([1.23,1.38)\), and the high-band test alone from \(1.50\).
+Each label decreases the price by \(1/4\) on its discount band
+and pays \(J/4\) on \([T,Y)\). Both charges remain in force
+even on overlapping bands. A tight label uses the certified
+upper cut rounded up in units of \(10^{-8}\), not a new discount.
+
+\subsection{Angular variants}\label{sec:angular}
+
+In this subsection only, the letters \(L,H\) bound radii,
+not their squares. Angular variants replace the \(c\)-discount's single-chord payment, not its
+danger predicate. Here \(A\ge1.08,\ U\in\{1.096,1.099\}\),
+\(M=1.173\) is an upper bound for \(m\).
+The parameter rows are
+\[
+\begin{array}{c|ccccc}
+U&Z&L&H&\gamma&Y\\ \hline
+1.096&.0592&1.003&1.037124&1.087&1.72\\
+1.099&.0521&1.006&1.03633&1.090&1.72
+\end{array}
+\]
+With absolute height \(z\), danger implies
+\(f(\rho,z)=\rho^2+z^2-U^2/4-.6459U\rho\ge0\).
+But \(0\le z\le Z_0=(M^2-1.075^2)/(2U)\) and
+\(\rho\le R(z)=\sqrt{M^2-(U/2+z)^2}\).
+Convexity in \(\rho\), negativity at zero, and convexity of
+\(f(R(z),z)\) on \([Z,Z_0]\) with both endpoints negative
+show \(z<Z\). Since \(f(L,Z)<0\), this gives \(L<\rho<H\).
+The bound \(4Z^2+(H-L)^2+2H^2(1-\cos\phi)\) at
+\(\phi=\gamma,2\pi-4\gamma\) is below \(1.08^2,Y^2\)
+respectively. Thus all five consecutive gaps exceed \(\gamma\)
+and all five chords are shorter than \(Y\).
+
+All 15 active angular columns use \(U=1.099\) and the base angle
+\(\theta=1.245\) radians. The gap bound \(\gamma=1.090\) serves
+only in the preceding geometric estimate.
+For the cuts put \(\pi_{\rm ang}=3.14159265358979<\pi\),
+\(\Delta=2\pi_{\rm ang}-5\theta>0\), and
+\[q_j=(0,1,2,3,4,5,6,7,8,10,12,16,20)_j/20\]
+with indices starting at zero. The cuts \(b_j\), \(0\le j<12\),
+satisfy \(b_j^2<2L^2(1-\cos(\theta+q_j\Delta))\).
+Assign weight zero below the first cut and \(q_{j+1}\) from
+\(b_j\) to the next cut (last end \(Y\)). If none pays one,
+each gap is strictly below \(\theta+w\Delta\) for its weight
+\(w\), so their sum \(2\pi\) forces total weight at least one.
+All cross distances exceed \(1.095\) by the preceding radius and
+height bounds. Reverse each chord on \([1.162,1.78]\) using
+the four equal slabs with \(\ell=1.095,M=1.173\): the same
+degree-two test as for short conflicts with edge range
+\([1.090,1.122]\) and \(z_0<\cos(2\pi/10)\) permits at most
+nine edges. Thus the price adds \(9w/4\) per chord; no further
+factor for orientation is due.
+
+\subsection{The three-angle price actually used}
+
+Let \(a_0=1.09\), \(b_0=1.192\), \(m_0=1.141\).
+The triangle price is evaluated at physical \(r\). Select all arms
+in the closed interval \([a_0,b_0]\) at each root. Set
+\(F_{\mathrm{ang}}=\sum_{\ell=0}^{15}\gamma_\ell P_\ell\),
+with nonnegative Legendre weights (unit \(10^{-4}\))
+\[
+ (9998,27095,35340,31400,18693,5997,0,0,
+ 1324,1311,454,0,0,0,0,10).
+\]
+For clarity, the Legendre kernels are positive semidefinite:
+the sum of products of members of an orthonormal basis of
+degree-\(\ell\) real spherical harmonics is rotation invariant,
+hence proportional to \(P_\ell(u\cdot v)\) by the zonal
+Legendre equation; its diagonal is positive by integration.
+With \(P_\ell(1)=1\), the addition theorem therefore gives an angular sum at least \(0.9998\,n_i^2\)
+over the \(n_i\) arms, including the diagonal \(F_{\mathrm{ang}}(1)n_i\).
+Here \(F_{\mathrm{ang}}(1)=13.1622\).
+The following sign checks use only rational operations. On
+each indicated interval, transform the polynomial difference
+(upper bound minus test polynomial) to the unit interval and
+expand it in the Bernstein basis. Nonnegative coefficients suffice
+by positivity of that basis; bisect any inconclusive interval
+and repeat. The finite subdivisions of the angular domain give \(F_{\mathrm{ang}}\le0\) for
+cosines at most \(1/2\), and the upper bound
+\(F_{\mathrm{ang}}'(1/2)(t-1/2)+27(t-1/2)^2\) on the full cosine interval of triangles whose
+three sides are near, namely
+\([1-b_0^2/(2a_0^2),1-a_0^2/(2b_0^2)]\) by monotonicity
+in both arms and the opposite side. The slope is positive; this line passes through zero, not
+the strictly negative value \(F_{\mathrm{ang}}(1/2)\).
+A far opposite side exceeds \(b_0\) and has cosine at most \(1/2\).
+For a near triangle group \emph{all three} vertices before using
+\(\sum\cos A\le 3/2\). For example, for angle \(C\) opposite \(z\),
+\[
+ \cos C-\tfrac12
+   =\frac{x^2+y^2-2z^2+(x-y)^2}{4xy}.
+\]
+The zero-sum part has Euclidean norm at most \(6b_0\) times the norm
+of the vector of side deviations from \(m_0\); the squared-difference
+part costs at most \(\sqrt3(b_0-a_0)\) times that norm.
+Indeed the zero-sum operator on the three squared lengths
+is minus three times the projection off constants, and
+\(|x^2-m_0^2|\le 2b_0|x-m_0|\). For the other part use
+\(\sum_{\rm cyc}(x-y)^2\le3\sum_{\rm cyc}(x-m_0)^2\).
+Dividing by at least \(4a_0^2\), then squaring and multiplying by
+\(27\), gives \(27(6b_0+\sqrt3(b_0-a_0))^2/(4a_0^2)^2<65\).
+Consequently the sum of the three angular upper bounds is at
+most \(65\sum_{\rm edges}(r-m_0)^2\).
+
+For each near axis, a six-point azimuth argument bounds the
+surviving common near neighbors by five after short conflicts are
+removed. The conflict threshold in the final five-tier cut is
+\(1.061\), strictly below the near window. It follows from the
+coupled axial/radial lens estimates; bounding the largest possible
+radii independently of their axial offsets would not justify this
+threshold. Each excluded short pair is seen by at most \(H\)
+center points and by at most \(\binom H2\) near axes. With \(H=12\)
+or \(10\) as appropriate, exact angle caps and conflict debits
+give the following sufficient short prices. In ascending bins the
+common-center caps are \(12,12,10,10,10\), and the single-angle
+caps are \(5.48,2.14,1.40,1.02,.84\). The extra conflict
+debit is \(\binom{H}{2}65(.051)^2\) in the first four bins and
+zero in the fifth:
+\[
+\begin{array}{c|ccccc}
+ r&[0,.93)&[.93,1)&[1,1.04)&[1.04,1.061)&[1.061,a_0)\\ \hline
+ P_5(r)&77&38&25&18&8.4 .
+\end{array}
+\]
+For \(r\in[a_0,b_0]\), \(P_5(r)=325(r-m_0)^2-13.8324\)
+and for \(r>b_0\) it is zero. Each triangle contributes twice
+at each vertex, and a short opposite edge twice per common
+vertex. The integer inequality
+\(n_i^2\ge 27n_i-182\) and the angular diagonal give
+\(k_5=181.9636\) in \eqref{eq:ordered-price}.
+Explicitly, write \(E\) for the unordered near edges, and \(N_e\)
+for the number of common near neighbors on edge \(e\). If \(D_f\)
+is the single-angle cap and \(H_f\) the common-neighbor cap at
+a short edge \(f\), summing the angular inequality gives
+\[
+ 13.8324\,(2|E|)-181.9636\,|I|
+ \le 2\sum_{e\in E}65 N_e(r_e-m_0)^2+
+       2\sum_{f\ {\rm short}} H_f D_f .
+\]
+In the first sum use five plus the number of conflicts for \(N_e\);
+only the excess pays the worst-case factor \(65(.051)^2\).
+After reversing conflicts, moving the near-edge term to the right
+gives exactly the claimed ordered-price inequality. The
+uniform short prices and the narrower diagnostic with a paid
+middle band are alternatives, not additional terms.
+
+Here are details of the two capacity arguments. Write
+\(D=b_0^2-a_0^2<.68^2\). For any axis of length
+\(t\in[.68,b_0]\), common near neighbors have absolute axial
+height \(\le D/(2t)\) and transverse radii in
+\([\sqrt{a_0^2-t^2/4},\sqrt{b_0^2-t^2/4}]\).
+For a short axis below \(a_0\) use
+\((n,t_{\min},R)=(13,.68,1.143)\) or \((11,1,1.083)\),
+as applicable. Radii lie in \([.943,R]\); among \(n\)
+neighbors two would have squared distance at most
+\[
+ (D/t_{\min})^2+(R-.943)^2+4R^2\sin^2(\pi/n)<.68^2 .
+\]
+Use \(x-x^3/6+x^5/120\) at \(x=22/(7n)\) to bound the sine.
+This yields the stated capacities 12 and 10. For short
+opposite lengths at least \(r_0\) the cosine is at most
+\(1-r_0^2/(2b_0^2)\), since \(D<.68^2\) makes both arm
+derivatives positive. Test the upper caps on the interval
+from \(1/2\) to that value, taking \(r_0=.68\) in the first bin.
+The first price below \(.68\) merely extends the function.
+
+For a near axis put \(R=\sqrt{b_0^2-t^2/4}<H=1.061\).
+Among six common neighbors two have azimuth gap at most
+\(\pi/3\). Write \(z,w\) for their absolute heights and
+\(u,v\) for their radii, both at least \(.912\).
+Since \(u^2\le R^2-tz-z^2\) and likewise for \(v,w\),
+the transverse distance squared is at most
+\[
+ u^2+v^2-uv
+ \le R^2-(2\cdot.912-H)\frac{a_0(z+w)}{2H}.
+\]
+Indeed both partial derivatives on the radius rectangle are
+at least \(2\cdot.912-H\); integrate to \((R,R)\).
+The axial distance squared is at most
+\((z+w)^2\le(D/a_0)(z+w)\), and
+\(D/a_0<(2\cdot.912-H)a_0/(2H)\).
+Thus some pair has distance strictly below \(H\).
+Removing a vertex per such conflict leaves at most five,
+but deletes no term from the angular sum: it only bounds
+multiplicity. A conflict with common-neighbor cap \(n\) can
+occur on at most \(\binom n2\) near axes, by reversing its
+two endpoints with the axis endpoints. This explains the first
+four extra debits and why equality at \(H\) bears none.
+
+\subsection{The certified instance and the neutral energy}
+
+Let \(F\) denote the screened \emph{spatial} kernel, distinct from
+\(F_{\mathrm{ang}}\), and let \(q_*=v-F\) be the short-range kernel.
+The verified inequality is
+\[
+ q_*(r)\ge \frac{s}{M}
+   \left(\sum_j w_j P_j(sr)+uP_5(r)\right)
+ \quad (r\ge0.68286).
+\]
+The normalizer is
+\[
+ M=1000000006559249877727211.
+\]
+The fixed vector has 702 listed addresses and 425 positive
+ordinary weights: 245 plain, 43 ordinary two-label, 12 tight
+two-label, 69 ordinary \(c\), 26 tight \(c\), 8 ordinary \(g\),
+6 tight \(g\), 15 angular-variant and one special \(k=13\) column.
+There are 423 positive addresses with parent \(k=12\) and two
+with parent \(k=13\). The multiplier
+\[
+ u=169235694070419296
+\]
+is positive. All other multipliers vanish.
+
+At each jump of the combined price we check both one-sided
+limits and the value assigned at the jump. In
+particular \(a_0\) and \(b_0\) use the near formula, and at
+\(b_0\) it is negative, so bounding it by the right trace zero
+is conservative. At a physical distance \(r\), evaluate the ordinary steps at
+\(sr\) and the five-tier price \(P_5\) at \(r\), including at jumps.
+The positive/negative sign in bounding exponential products,
+quadratic extrema where applicable, and the analytic radial
+tail are separately checked. Testing only a mesh or changing
+a step to a closed interval without a point check does not suffice.
+
+Apply \eqref{eq:ordered-price} on \(I\) and then divide the
+ordered sum by two to return to physical pair energy. The
+geometric cost is \(s(\sum_j k_j w_j+k_5u)/(2M)\).
+This division is \emph{in addition to} the already specified
+normalization of the two catalogue accounts, not a further division of their internal prices. In the energy identity
+keep every particle and the original background in
+\(D_F(\mu,\mu)/2\).
+Only the finite geometric price is restricted to \(I\).
+Section~\ref{sec:bulk-stability} gives the surface-order error for the omitted pairs;
+the screened self term and the volume term are still those
+of the original configuration. Retaining a nonnegative
+\(D_F(\mu,\mu)/2\) or dropping it requires the very same whole-frequency
+positivity certificate. Any optional positive field payments
+and subsequent real-space reserves are separate accounts.

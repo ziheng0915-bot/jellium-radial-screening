@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper and identify the version used."
+type: software
+title: "A certified lower bound for three-dimensional Coulomb Jellium: Geometric prices and a strict gap to pure radial screening"
+version: "2.0"
+authors:
+  - family-names: "Xu"
+    given-names: "Ziheng"
+    email: "2740312534@zju.edu.cn"
+    orcid: "https://orcid.org/0009-0002-8600-5189"
+repository-code: "https://github.com/ziheng0915-bot/jellium-radial-screening"

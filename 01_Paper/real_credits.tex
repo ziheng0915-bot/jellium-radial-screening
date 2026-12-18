@@ -1,0 +1,416 @@
+\section{Three real-space credits and completion of the bound}
+\label{sec:real-credits}
+
+We work with the residual pair kernel \(S\) of
+Section~\ref{sec:screen-ledger}, not with the Coulomb potential anew.
+Let \(I\) be the sites at depth at least seven, so that
+\(|I|=N-O(L^2)\); all normalizations below are by the original \(N=L^3\).
+All lengths are physical unless explicitly scaled by \(s\).
+Write \(V_z=\pi z^3/6\) and
+\[
+ L_z(r)=(1-r/z)_+^2(1+r/(2z)).
+\]
+This is the overlap of two balls of diameter \(z\), divided by \(V_z\),
+by adding two spherical caps of height \((z-r)_+/2\).
+We use two rational lower bounds for \(\pi\), ordered by size:
+\[
+ \pi_{\rm lo}:=3.141592653589793
+ <\pi_{\rm hi}:=3.141592653589793238462643383279<\pi .
+\]
+Both exceed the shorter lower bound \(\pi_{\rm ang}\) used for the
+angular cuts in Section~\ref{sec:angular}. Both follow by expanding \(16\arctan(1/5)-4\arctan(1/239)\)
+through respectively 32 and 33 terms for the two arctangents, using
+the alternating remainder.
+
+\subsection{The radial inequalities used below}
+Define
+\[
+ D=1.345,\quad \alpha=2.97\times 10^{-10},\quad \lambda_5=4.12\times 10^{-13},
+ \qquad T=S-\alpha L_D-\lambda_5P_5.
+\]
+Here \(P_5\) has physical argument; \(\lambda_5\) is an additional
+coefficient, not the weight already included in \(S\).
+Use the constants
+\[
+ \begin{gathered}
+ a=1.09,\quad b=1.20,\quad h=1.699,\quad H=2.3,\quad
+ \varepsilon=10^{-5},\\
+ c=4.70\times 10^{-13},\quad \tau=1.39\times 10^{-12},\quad
+ D'=1.635,\quad R'=D'/2,\quad t=.399 .
+ \end{gathered}
+\]
+Let \(C_t(r)\) be the overlap of balls of radii \(t,R'\) at distance
+\(r\), divided by \(V_{D'}\), and put
+\(w_c=L_{D'}+2C_t,\ w_*=w_c(1.112)>0\).
+The subscript distinguishes this weight from the screening transfer.
+On \([a,b]\) we have
+\[
+ 2C_t(r)=
+ \frac{(R'+t-r)^2\{r^2+2r(R'+t)-3(R'-t)^2\}}{r(D')^3}.
+\]
+Indeed the cutting plane lies at signed distance
+\((r^2+(R')^2-t^2)/(2r)\) from the large center toward the small one;
+add the two caps using volume \(\pi y^2(\rho-y/3)\) for height \(y\)
+and radius \(\rho\). The overlaps are nonincreasing: slice along
+lines parallel to the axis, on each of which two intervals move apart.
+
+\paragraph{Radial certificate.}
+For bulk pairs \(r\ge .68286\) by Section~\ref{sec:bulk-stability}.
+On that entire ray \(T\ge0\), with the following refinements:
+\begin{equation}\label{eq:rc-prices}
+\begin{array}{ll}
+ T>2\varepsilon & [.68286,a)\ \text{or}\ [b,h],\\
+ T\ge cL_{1.4}+(17\tau/3)(w_c/w_*-1)_+ & [a,b),\\
+ T\ge\tau & (h,H],\\
+ T\ge\eta & [3,5.54].
+\end{array}
+\end{equation}
+We specify the finite proof, including the definition of \(\eta\).
+In the notation of the computation, let \(P\) be the integer coefficient
+polynomial and \(\nu>0\) the reserved slow coefficient of the envelope. Let \(\mathcal R\) be its integer scale (\(10^{100}\)) and
+\(\beta=1.37\). Thus \(P/\mathcal R=\sum_iP_i^* x^i\) and \(\nu=p_*\). Before the nonnegative transfer the envelope of
+Section~\ref{sec:screen-ledger} is
+\[
+ \frac{s e^{-33x}}{Mx}
+ \left(\frac{P(x)}{\mathcal R}+\nu e^{(33-\beta)x}\right),\qquad x=sr.
+\]
+On the paid range the transfer is retained using its lower polynomial
+for \(r e^{20r} A(r)\), nonnegative from \(r=.68\) onwards.
+After multiplication by \(Mx e^{33x}/s\) this polynomial at \(x/s\)
+is multiplied by \(M e^{(33-20/s)x}\); truncating this exponential
+at degree 64 is safe by nonnegativity of the polynomial as a function.
+The slow exponential is truncated at degree 144. Both lower contributions
+are rounded down coefficientwise at scale \(\mathcal R\).
+
+More explicitly, the check subdivides at every ordinary
+jump in \(x\), every physical tier boundary, the indicated price
+changes, the pivot \(1.112\), and auxiliary rational knots.
+On the first two forbidden components it tests \(S\ge .00005\)
+and \(S\ge .000025\), respectively; even subtracting
+\(\alpha+77\lambda_5\) leaves more than \(2\varepsilon\).
+On a near slab the lens and positive-part charges are bounded above
+by their left values; the extra signed \(P_5\) charge is retained exactly.
+Beyond \(h\) the lens and tier vanish.
+Thus the amount to compare against the scaled polynomial is a quadratic
+or constant times \(x e^{33x}\). Its sign is bounded using the endpoints
+and any interior quadratic minimum. Use the degree-143 exponential sum
+below, and above multiply its last term by \(1/(1-76/144)\)
+since \(33sH<76\); for an uncertain sign test both polynomials on
+the whole slab. Round the cost coefficients upwards after multiplication.
+Downward translation followed by interval Horner or subdivided Bernstein
+positivity closes 1,759 slabs in 1,775 leaves. The ordinary right traces
+and the preceding left traces are both covered. At \(1.192\) the actual
+negative tier value is covered even by the larger right trace zero.
+The points \(.68286,b\) use the right forbidden rows; \(h\) uses
+the closed left row and \(H\) the last paid row. No ordinary jump
+coincides with these physical cuts. For the comparison in Section~\ref{sec:pair-prices},
+\(S\ge0\) follows from \(T\ge0\) and
+\(\alpha L_D+\lambda_5P_5\ge0\): only the negative tier needs
+a check. There the latter sum is convex, has negative left
+derivative at \(149/125\), and its actual endpoint value exceeds
+\(1.95\times 10^{-13}\), by rational substitution.
+
+\paragraph{Endpoint ledger.}
+Put \(s=.999824805135299337\) and \(v=-12.987075\).
+Write the scaled cumulative price as
+\[
+ G(x)=320\sum_j w_j P_j(x).
+\]
+For a step at \(x=k/10^8\), let \(g\) be the preceding sum and \(\Delta_k\) the total signed
+entries opening minus those closing, including their weights.
+The following triples are left limit, actual value, right limit.
+The last column uses F for forbidden, N for near, P for paid far
+and L for a chord lost to the cutoff.
+\[
+\begin{array}{c|rrr|ccc}
+ r & P_5^- & P_5 & P_5^+ & - & \text{at} & +\\ \hline
+ .68286&77&77&77&\text{--}&F&F\\
+ .93 &77&38&38&F&F&F\\
+ 1 &38&25&25&F&F&F\\
+ 1.04 &25&18&18&F&F&F\\
+ 1.061 &18&8.4&8.4&F&F&F\\
+ a &8.4&v&v&F&N&N\\
+ 149/125 &v&v&0&N&N&N\\
+ b &0&0&0&N&F&F\\
+ h &0&0&0&F&F&P\\
+ H &0&0&0&P&P&L
+\end{array}
+\]
+\[
+\begin{array}{c|ccc}
+ x&G^-&G&G^+\\ \hline
+ k/10^8 & g & g+\Delta_k & g+\Delta_k\\
+ \text{other}&G(x)&G(x)&G(x)
+\end{array}
+\]
+Here \(x=sr\); the ordinary intervals are left-closed and right-open,
+whereas the quadratic tier includes both endpoints. No physical cut
+in the table coincides with an ordinary event. In the cost subtracted
+to form \(T\), the multipliers of \(G\) and \(P_5\) are respectively
+\(s/(320M)>0\) and \(su/M+\lambda_5>0\). Thus at \(149/125\)
+the right cost dominates, not equals, the actual one; this would
+not justify a positive isolated spike above both traces. At \(h\)
+one must use the stronger forbidden estimate, not just the paid one.
+The annular estimate is closed at both ends although the neighbor
+count uses an open annulus.
+
+All ordinary and tier prices vanish for \(x\ge2\). For the unpaid
+tail it suffices to drop the transfer, translate \(P\) to each integer
+\(j=2,\ldots,8\), and add the degree-144 lower Taylor polynomial of
+\(\mathcal R\nu e^{(33-\beta)x}\) about \(j\).
+The same tests cover each unit interval up to 8; at 8 nonnegative
+coefficients cover the whole remaining ray. This overlaps the paid
+range in coordinate, not in charges. On \([3s,5.54s]\) the analogous
+test with only \(\nu/2\) in 21 slabs of width at most \(1/8\) leaves
+the other half available. With \(X=5.54s,\ z=\beta X<77\), put
+\[
+ E_{76}(z)=\sum_{i=0}^{75}\frac{z^i}{i!}
+       +\frac{z^{76}}{76!(1-z/77)},\qquad
+ \eta=\frac{s\nu}{2MX E_{76}(z)} .
+\]
+Since \(e^z\le E_{76}(z)\), this is a uniform lower bound for
+\(s\nu e^{-\beta x}/(2Mx)\) throughout the closed interval.
+
+\subsection{Coverage and the exterior annulus}
+For equal balls of diameter \(D\) at sites of \(I\), integrate
+\(\binom m2\ge m-1\) for their integer multiplicity \(m\)
+on \(\Lambda\) itself: every radius here and in the weighted
+overlap argument is less than the depth seven. Its volume is \(N\);
+consequently
+\[
+ \frac1N\sum_{i<j;\ i,j\in I}L_D(r_{ij})\ge |I|/N-1/V_D.
+\]
+By the directed tier bound of Section~\ref{sec:pair-prices} the first
+credit, after converting the tier to unordered pairs, is
+\[
+ D_{\rm cov}=\alpha(1-6/(\pi_{\rm hi}D^3))-\lambda_5\,181.9636/2 .
+\]
+At finite \(N\) this guarantees at least
+\(D_{\rm cov}-\alpha(1-|I|/N)\) per particle, using
+\(|I|/N\le1\) for the negative tier allowance.
+The kernel still available is precisely \(T\).
+
+At a site of depth at least 13 take spherical averages of
+\(\sigma_{.27}*\Phi\) at radii \(R=3.27,J=4.27,U=5.27\).
+Subtract from the middle average the inner and outer averages weighted
+by \(p=R/(2J)\) and \(1-p=U/(2J)\). All evaluation centers are at
+depth at least three, so the difference is at least \(-4.681\)
+by Section~\ref{sec:bulk-stability}. The negative background potential
+has Laplacian \(4\pi\) here; subtracting \(2\pi |y|^2/3\) leaves a
+harmonic function. Smoothing contributes a common constant to the
+quadratic part, and
+\(J^2-pR^2-(1-p)U^2=-3\), giving background difference \(-2\pi\).
+Newton's formula gives the unsmoothed point contribution
+\[
+ g(r)=\frac1{\max(J,r)}-\frac{p}{\max(R,r)}
+             -\frac{1-p}{\max(U,r)} .
+\]
+It vanishes for \(r\le R\) or \(r\ge U\); between consecutive knots
+it is affine in \(1/r\), with peak \(g(J)=1/(2J^2)\).
+Spherical averaging by \(\sigma_{.27}\) cannot increase this upper
+bound (equality of maxima is not needed), and gives zero outside
+the open annulus \(3<r<5.54\), including at both endpoints.
+The point sum must be at least \(2\pi-4.681\); hence there are at least
+\(\lceil 2J^2(2\pi_{\rm lo}-4.681)\rceil=59\) such neighbors.
+All have depth \(>13-5.54>7\). There are \(N-O(L^2)\) eligible
+centers and at most two incidences per unordered pair. The second
+credit is therefore \(D_{\rm ann}=59\eta/2\) in the limit.
+
+\subsection{Short pairs: geometry and incidence counts}
+Put
+\[
+ W_i=\tfrac12\sum_{j\in I\setminus\{i\},\ r_{ij}\le H}T(r_{ij}),
+ \qquad Q=\{i\in I:W_i<\varepsilon\},\qquad q=|Q|/N.
+\]
+By \eqref{eq:rc-prices}, any two distinct sites of \(Q\) are either
+near (\(a\le r<b\)) or far (\(r>h\)). All arms, centers and chords
+in the counting argument below have endpoints in \(Q\).
+
+\paragraph{Near axes.}
+An axis of length \(x\in[a,b)\) has at most five common near neighbors.
+Write \(z\) for axial position relative to its midpoint and \(\rho\)
+for transverse radius. Subtract the squared distances to the poles:
+\(2x|z|\le b^2-a^2<a^2\), so the nearer pole has axial distance
+at most \(x/2\). The nearer and farther pole tests give
+\[
+ (0.90)^2<a^2-b^2/4\le\rho^2\le b^2-(x/2+|z|)^2<(1.07)^2.
+\]
+For two such neighbors let \(\delta=|z_1-z_2|\le(b^2-a^2)/a<.232\).
+Their mean squared transverse radius is at most
+\(b^2-x^2/4-x\delta/2\), since \(|z_1|+|z_2|\ge\delta\).
+An azimuthal gap at most \(\pi/3\) would give squared separation at most
+\[
+ \delta^2+\tfrac12(\rho_1^2+\rho_2^2)+\tfrac12(\rho_1-\rho_2)^2
+ \le b^2-a^2/4+(0.17)^2/2+\delta^2-a\delta/2<a^2 .
+\]
+For the last comparison test the convex quadratic at \(0,.232\).
+This violates the minimum separation in \(Q\), proving the claim
+by summing successive azimuthal gaps.
+
+\paragraph{Far chords.}
+Common near centers of a far chord lie in a midpoint ball of diameter
+at most \(\sqrt{4b^2-h^2}<h\), by the parallelogram identity.
+They thus form a near clique. Four centers plus a chord endpoint would
+give five points at mutual distances in \([a,b)\). An affine dependence
+in three dimensions, split into its positive and negative parts and
+normalized, gives two disjoint probability distributions with the same
+mean on these points. A side with \(k\) points has variance
+\(\sum_{i<j}p_i p_j r_{ij}^2\le b^2(1-1/k)/2\).
+For two sides of total size at most five the sum is at most
+\(7b^2/12<a^2\) (maximum at sizes two and three). Yet this sum is the
+mean squared cross distance, at least \(a^2\). Thus a far chord has
+at most three centers, each allowing two orientations, hence at most
+six directed uses. This count can occur geometrically: take poles
+\((0,0,\pm .9)\) and centers \((.65,0,0),(-.325,\pm .56,0)\).
+The pole distance is \(1.8\); the other squared distances belong to
+\(\{1.2325,1.229225,1.264225,1.2544\}\subset[a^2,b^2)\).
+Hence six shares of \(\tau/5\) would overdraw one tariff.
+This tests the distance rules alone, not stationarity or cheapness.
+
+\paragraph{Losses beyond the cutoff.}
+At a root with \(d\) near arms, the \(d(d-1)\) ordered pairs of
+different arms lose at most \(5d\) to near chords by the near-axis
+bound. Of the remaining chords discard those longer than \(H\).
+For a fixed arm of length \(x\), a partner of length \(y\) on such
+a chord has projection along the negative arm axis greater than
+\(Z(x,y)=(H^2-x^2-y^2)/(2x)>0\). For \(k\) partner vectors \(v_i\),
+\(y_i=|v_i|\), this forces
+\[
+ \binom{k}{2}a^2\le\sum_{i<j}|v_i-v_j|^2
+ =k\sum_i y_i^2-\Big|\sum_i v_i\Big|^2
+ <k\sum_i y_i^2-\Big(\sum_i Z(x,y_i)\Big)^2 .
+\]
+The right side increases with every length since \(Z\) decreases
+in both arguments. The following five upper-endpoint substitutions
+all give a right side strictly below \(\binom{k}{2}a^2\), by direct
+rational substitution (\(u_0=1.15,\ v_0=1.18\)):
+\[
+ (v_0;b,b,b),\quad(v_0;u_0,b),\quad(b;b,b,b,b),\quad
+ (b;u_0,b,b),\quad(b;u_0,u_0).
+\]
+Opposite arms of lengths \(1.15,1.15\) still give a paid chord:
+only strict excess over \(H\) incurs a loss.
+Because \(2u_0=H\), at least one arm qualifies by having length
+\(\ge u_0\). Allocate one orientation to each if both qualify,
+otherwise both to the qualifying arm. An arm in \([u_0,v_0]\)
+has at most two partners, or only one if any is short
+(\(<u_0\)); an arm above \(v_0\) has at most three, at most two
+if any is short, and never two short partners. Thus assigned losses
+are bounded by \(\ell(x)=0,2,3\) on \([a,u_0),[u_0,v_0],(v_0,b)\),
+respectively. The number of usable directed chords in \((h,H]\)
+is at least
+\[
+ 17d-132-\sum_{\rm arms}\ell(x),
+ \qquad d(d-1)-5d-(17d-132)=(d-11)(d-12)\ge0
+\]
+for every integer \(d\), including zero.
+
+\subsection{A weighted overlap constraint and the short credit}
+Use large balls of radius \(R'\) and disjoint small balls of radius
+\(t\) at the sites of \(Q\) (\(2t<a\)). For large-ball multiplicity
+\(m\), integrate \(\binom m2\ge 2m-3\) off the small balls and
+\(\binom m2\ge m-1\) on them. These follow from
+\((m-2)(m-3)\ge0\) and \((m-1)(m-2)\ge0\) for integers.
+Relative to the first right side the correction \(2-m\) integrates
+on each small ball to its own volume minus its intersections with
+all other large balls, since it is contained in its own large ball.
+Move the latter terms to the left, divide by \(NV_{D'}\) and double.
+Only near pairs can intersect since \(R'+t<D'<h\). This gives the
+ordered constraint
+\[
+ X_w=\frac1N\sum_{i,j\in Q;\ a\le r_{ij}<b}w_c(r_{ij})
+ \ge A_0q-B_0,\qquad
+ A_0=4+2(t/R')^3,\quad B_0=\frac{36}{\pi_{\rm lo}(D')^3}.
+\]
+This constraint counts incidences, not another energy credit.
+
+An unordered usable far chord pays \(\tau\), sufficient for
+\(\tau/6\) per directed use. The near surplus in
+\eqref{eq:rc-prices} pays \(17(\tau/6)(w_c/w_*-1)_+\)
+per ordered arm, since each pair has two views.
+Substitution in the cap formula gives
+\(17(1-w_c(u_0)/w_*)>2\) and \(17(1-w_c(v_0)/w_*)>3\).
+By monotonicity, in all three bins
+\[
+ 17-\ell(x)+17(w_c(x)/w_*-1)_+\ge 17w_c(x)/w_* .
+\]
+Summing over roots therefore yields at least
+\((\tau/6)(17X_w/w_*-132q)\) per original particle.
+The remaining near term \(cL_{1.4}\) contributes at least
+\(c(q-6/(\pi_{\rm lo}\,1.4^3))\) by the first overlap
+argument on \(Q\), since \(1.4<h\).
+
+These charges use only pairs internal to \(Q\). Sites in \(I\setminus Q\)
+retain their own incident halves, giving at least
+\(\varepsilon(|I|/N-q)\): on a mixed pair only the noncheap
+endpoint contributes its half, the cheap half is discarded. Two
+noncheap endpoints contribute exactly one full pair between them.
+Consequently the short credit per particle is at least
+\(f_c(q)-\varepsilon(1-|I|/N)\), where
+\[
+ f_c(q)=c\left(q-\frac6{\pi_{\rm lo}\,1.4^3}\right)
+ +\frac{\tau}{6}\left(\frac{17(A_0q-B_0)}{w_*}-132q\right)
+ +\varepsilon(1-q).
+\]
+Direct substitution gives \(0<c+(\tau/6)(17A_0/w_*-132)<\varepsilon\).
+The affine minimum on \(0\le q\le1\) is \(D_{\rm short}=f_c(1)\);
+no convergence of \(q\) or universal cheapness is assumed.
+
+\paragraph{Completion of the proof.}
+Let \(\Sigma_I\) denote summation over unordered distinct pairs
+in \(I\). We now collect the finite losses. All multiplicity
+integrals may use the original cube of volume \(N\): even the
+largest radius \(R'=.8175\) is less than the retained depth seven.
+By \eqref{eq:depth-count}, at most \(8B_p L^2\) sites are
+missing from \(I\), and at most \(14B_p L^2\) from \(I_{13}\).
+For coverage we have
+\[
+ \Sigma_I(S-T)\ge
+ \alpha(|I|-N/V_D)-\tfrac12\lambda_5\,181.9636\,|I|
+ \ge ND_{\rm cov}-8B_p\alpha L^2 .
+\]
+Here replacing \(|I|\) by \(N\) in the negative term is conservative.
+The annular count gives at least \(|I_{13}|D_{\rm ann}\).
+The short-pair argument gives at least
+\(N f_c(q)-\varepsilon(N-|I|)\): only the noncheap-site term
+loses sites, and \(f_c(q)\ge D_{\rm short}\) for every \(q\),
+including when \(Q\) is empty. Thus put
+\begin{equation}\label{eq:credit-constant}
+ K_1=8B_p(\alpha+\varepsilon)+14B_pD_{\rm ann}.
+\end{equation}
+Coverage has already been removed in forming \(T\).
+Its two remaining uses, \(r\le2.3\) and \(3<r<5.54\), are
+disjoint, and \(T\ge0\) on all other bulk pairs. Hence
+\begin{equation}\label{eq:finite-credits}
+ \Sigma_I S\ge N(D_{\rm cov}+D_{\rm ann}+D_{\rm short})-K_1L^2 .
+\end{equation}
+Combining this with \eqref{eq:finite-base}, we obtain
+\begin{equation}\label{eq:finite-close}
+ \begin{aligned}
+ E_N&\ge -NC-(K_0+K_1)L^2,\\
+ C&=C_0-D_{\rm cov}-D_{\rm ann}-D_{\rm short}.
+ \end{aligned}
+\end{equation}
+Both error constants are independent of \(N\) and \(q\).
+Dividing by \(N=L^3\) and taking the lower limit now gives
+\(e_{\rm Jel}\ge-C\).
+In units of \(10^{-24}\), outward enclosures for the three credits
+in this order are
+\[
+ \begin{gathered}
+ \relax [26389357804736,26389357804737],\quad
+ [8841080540572,8841080540573],\\
+ [13374150907286,13374150907287].
+ \end{gathered}
+\]
+Subtracting the three displayed intervals from the printed base
+interval would give a width of four units. Using the exact fractions
+indexed in Appendix~\ref{sec:replay} and rounding only the final
+difference outwards gives a width of one unit:
+\[
+ 1.448053927419448491963051\le C\le
+ 1.448053927419448491963052 .
+\]
+Rounding the cost upwards proves \(e_{\rm Jel}\ge-1.448053927420\).
+These are enclosures of a certificate cost, not two-sided estimates
+of the physical energy.

@@ -1,21 +1,9 @@
-# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-
-# Lean 4 / Lake
+*.pyc
+*.olean
+*.ilean
 .lake/
-lake-manifest.json
-
-# LaTeX build artifacts
 *.aux
-*.log
+*.toc
 *.out
-*.fls
-*.fdb_latexmk
-*.blg
 *.synctex.gz
-
-# OS
-.DS_Store
-Thumbs.db

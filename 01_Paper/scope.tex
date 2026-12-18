@@ -1,0 +1,297 @@
+% Optional Section 7: requires amsmath and amssymb. Independent of Section 6.
+\section{Four restricted obstructions to reducing the certificate cost}
+\label{sec:obstructions}
+Here \(A\) is the parent cutoff, \(b_j\) a profile threshold,
+\(B\) a rounding scale and \(H\) the perturbation in
+Section~\ref{sec:fixed-prices}.
+
+Here an obstruction has the form \(C_{\rm test}\ge d\) \emph{for every certificate in
+a specified class}. It does not give \(-e_{\rm Jel}\ge d\). In particular,
+a price test need not be the pair measure of a point configuration. Our
+four lower estimates all exceed \(1.447\), hence the magnitude of the BCC
+trial energy; they do not obstruct a different proof of a physical bound.
+
+\paragraph{The classes.}
+Let \(f\) be continuous, real, radial and positive definite in three
+dimensions, \(q(x)=|x|^{-1}-f(x)\in L^1(dx)\). Here \(\mathcal P\) denotes a price, \(\beta_{\rm p}\) its half-charge and \(g\) a test measure. Given a finite list of
+bounded compactly supported Borel radial profiles and constants \(u_j\ge0,\ s_j>0\), take
+\[
+ \mathcal P(r)=\sum_j u_j a_j(s_jr),\qquad
+ \beta_{\rm p}=\tfrac12\sum_j u_j k_j,\qquad
+ C_{\rm test}=\tfrac12(f(0)+\textstyle\int q\,dx)+\beta_{\rm p} .
+\]
+Require \(q\ge \mathcal P\) at the test distances specified below; a pointwise
+inequality for \(r\ge .68286\) suffices for them all. Repetitions and
+independent fixed scales are permitted. For a radial measure \(m\) put
+\(L_j(m)=k_j+\int a_j(s_j r)\,dm\), counting all ordered displacements.
+For the pure or catalogue test require \(q\ge \mathcal P\) on \({\rm supp}\,g\);
+for the mixture require it also at every nonzero BCC displacement.
+The last two tests replace these hypotheses by the ones stated below.
+Our conclusions for this accounting, without additional credits, are
+\[
+\begin{array}{@{}l l@{}}
+\text{pure or catalogue only}& C_{\rm test}\ge1.447903430984131540\\
+\text{catalogue and }P_5,\ \lambda\ge .99&
+ C_{\rm test}\ge1.447786676504188376887407\\
+\text{fixed decomposition, as below}& C_{\rm test}\ge1.447957983080210719153961\\
+\text{new kernel, same fixed prices}& C_{\rm test}\ge1.447939287550400765857106 .
+\end{array}
+\]
+The first row with an empty list (\(\mathcal P=\beta_{\rm p}=0\)) applies to pure
+screening, but its test only requires \(q\ge0\) on
+\(\operatorname{supp}g\); the class in
+Section~\ref{sec:theorem} requires it everywhere off the origin.
+Each displayed floor is strictly below the cost in our main theorem.
+The strict gap proved in this section is between a restricted cost and the BCC
+trial magnitude, not between the optimum of pure screening and the new
+physical bound.
+The last two rows use only the fixed uncredited prices in Section~\ref{sec:pair-prices},
+not the later residual recoveries. More precisely, row one allows
+arbitrary nonnegative finite combinations of the catalogue profiles
+(or bounded compactly supported replacements satisfying the same
+minorants and charges below), with any positive scales. Row two
+also permits finitely many copies of the specified \(P_5\), each with
+its own scale at least \(.99\). It does not allow an arbitrary modified
+\(P_5\). Row three retains \(q_*\) as a lower envelope on the test
+support, whereas row four retains only \(\mathcal P_*\) there. Neither row
+prices a simultaneous change of the fixed weights and the kernel.
+These quantifiers describe tests of gross costs; they do not confer
+physical validity on any rescaling or modified profile.
+
+\subsection{A finite signed perturbation and the first endpoint}
+Write \(g=dx+\eta\), \(\eta=-{\bf1}_{|x|<40}dx+\nu\).
+Angles are uniform probabilities. The radial data are indexed in Appendix~\ref{sec:replay}; each pair \((p,z)\) gives \(r=p/10^{12}\), \(y=z/10^{13}\).
+There are 44 atoms of radial mass \(ry\) and 509 bands of radial density
+\(yt(w-|t-r|)_+/w^2\) in \(dt\), \(w=.075\). Each contributes \(y\)
+to the Coulomb integral. Thus \(g\ge0\), supported away from the origin,
+and \(D_g=-\frac12\int |x|^{-1}d\eta=1600\pi-\frac12\sum y\).
+For the Fourier convention \(e^{-ik\cdot x}\), put \(S_g=1+\widehat\eta\).
+We verify \(S_g\ge0\) below. By Bochner's theorem a continuous
+positive definite \(f\) has a positive spectral measure \(\mu_f\)
+of mass \(f(0)\), with \(f(x)=\int e^{ik\cdot x}\,d\mu_f(k)\).
+Fubini applies to the finite signed perturbation, so that
+\(\int S_g\,d\mu_f=f(0)+\int f\,d\eta\). Consequently
+\[
+ C_{\rm test}=D_g+\beta_{\rm p}+\tfrac12\int q\,dg+\tfrac12\int S_g\,d\mu_f
+ \ \ge\ D_g+\tfrac12\sum_j u_j L_j(g).
+\]
+Here majorization is needed on the support of \(g\). For an elementary check of the sign without the representation theorem,
+replace \(f\) by \(f_\epsilon(x)=f(x)e^{-\epsilon |x|^2}\).
+It is integrable by \(|f|\le f(0)\) and positive definite by the
+Gaussian Fourier formula and multiplication by characters.
+Testing the quadratic form on a plane wave restricted to a cube,
+dividing by its volume and letting its side grow gives
+\(\widehat f_\epsilon(k)\ge0\) by dominated convergence of the overlap
+fractions (the finite-cube integrals are limits of Riemann sums).
+Integrating \(S_g(k)\widehat f_\epsilon(k)e^{-\delta |k|^2}\)
+against \(dk/(2\pi)^3\) thus gives a nonnegative number. By Gaussian
+convolution, first \(\delta\downarrow0\), then \(\epsilon\downarrow0\)
+give \(f(0)+\int f\,d\eta\ge0\), using continuity and the uniform
+bound against the finite measure \(|\eta|\).
+Neither \(\int f\,dx\)
+nor \(\int f\,dg\) is taken separately. The same identity holds for
+real even nonradial kernels, with majorization on entire spheres.
+
+For \(k=|k|>0\), the terms of \(k^3 S_g\) are \(k^3\),
+\(-4\pi\sin(40k)+160\pi k\cos(40k)\), \(yk^2\sin(kr)\) for atoms,
+and \(y[2\sin(kr)-\sin(k(r-w))-\sin(k(r+w))]/w^2\) for bands.
+For \(k\ge220\), with \(K=220\), the deviation from unity is bounded by
+\[
+ \sum_{\rm atoms}y/K+4\sum_{\rm bands}y/(w^2K^3)
+       +4\pi(1+40K)/K^3<.735 .
+\]
+On the 5280 cells \(k=(j+t)/24,\ 0\le t\le1\), expand the trigonometric
+terms through degree 26. The sum of the absolute amplitudes including
+the maximal polynomial factors, times \(2^{27}/27!\), bounds the
+coefficient of the error \(t^{27}\) by \(10^{-10}\). Here every angular
+step is at most 2. We include this bound in the degree-27 term.
+For clarity on rounding, use \(B=10^{42}\). Degree 52 initial rotations
+with flooring have component error below \(2/B\); each multiplication
+has norm at most \(1+3/B\) and adds rounding error below \(2/B\).
+Fewer than 6000 rotations give vector error below \(90000/B\).
+There are fewer than 2000 terms, amplitudes below \(10^8\), and Taylor
+multipliers below 8. After products with polynomial factors, the error
+budget \(2000(8\cdot10^8+1)90000\cdot230^2\cdot4/B<10^{-16}\)
+also covers amplitude flooring and the Machin interval for \(\pi\)
+of width below \(10^{-55}\). Debit \(10^{-16}\) per coefficient,
+except for the three exact zeros at the origin (there divide by
+\(t^3\)). Nonnegative Bernstein coefficients after midpoint subdivisions
+prove the claim; continuity covers zero.
+
+\paragraph{Catalogue prices.}
+The catalogue consists of the 31025 profiles on 477 parents
+of Appendix~\ref{sec:replay}. Only a pointwise lower
+envelope is needed here; no geometric feasibility is presumed.
+The assertion also holds for any profiles above the following minorants,
+with positive threshold \(b_j\) and \(k_j=12\) or \(13\):
+\[
+ a_j(x)\ge\tfrac72{\bf1}_{x<d_1 b_j}+
+ \sum_{i=2}^4{\bf1}_{x<d_i b_j}-{\bf1}_{x<b_j},\quad
+ d=\begin{cases}(.909,.916,.937,.946)&k_j=12,\\
+ (.913,.918,.933,.933)&k_j=13.\end{cases}
+\]
+We first check the unrounded cutoffs \((A,a,c,g_0)\) of each
+parent at all left-closed steps, using 5.5 as the base short extension below the parent cutoff \(A\),
+then round the positive ratios down. For \(Y(t)=g\{|x|<t\}\)
+one tests \(k_j+\frac72Y(d_1t)+\sum_{i=2}^4Y(d_it)-Y(t)\ge0\)
+at \(t=b_j/s_j\). Before the first band, a drop requires a negative
+jump: test the right limit there, combining simultaneous events.
+At equality the strict count takes the left limit. Up to \(80\), bound
+whole bands at their far and near endpoints for lower and upper counts;
+use intervals of width .01, refined to .0001 when necessary, with
+explicit exterior volume. Beyond \(80\), the bound
+\(\nu(\mathbb R^3)<2(4\pi40^3/3)\) and
+\(7(.909^3-1/8)>2(1+2/8)\) suffice using just the first positive term.
+This proves the first row without presuming that every algebraic scale
+is physically admissible.
+
+\subsection{A second endpoint from neutral BCC sections}\label{sec:bcc-trial}
+Let \(\ell=2^{1/3}\), \(p=\ell(1,1,1)/4\), \(Q=[-\ell/2,\ell/2)^3\).
+Form an \(n^3\) array of cells
+\(\rho=\delta_p+\delta_{-p}-{\bf1}_Q\,dx\) translated by
+\(\ell\mathbb Z^3\). Their mass and dipole vanish. The displacement
+lattice \(\mathcal L\) is \(\ell/2\) times the integer triples of like
+parity; \(m_B\) counts all nonzero displacements by radius. In the finite
+neutral identity for \(f\), discard the nonnegative complete \(f\)-field,
+subtract the point self term, and replace the ordered \(q\)-sum by
+the \(\mathcal P\)-sum \emph{before} taking the limit. Each fixed displacement
+is present at a fraction tending to one, and only finitely many contribute
+to \(\mathcal P\). Similarly, for each fixed shift the particle fraction in the
+shifted cube and the relative overlap volume tend to one, so domination
+by \(|q|\) gives the mixed and background terms \(-2\int q+\int q\)
+in twice the normalized energy. Thus
+\[
+ C_{\rm test}\ge D_B+\tfrac12\sum_j u_j L_j(m_B),\qquad D_B=-e_{\rm BCC}.
+\]
+Only majorization at the BCC distances is used at this endpoint.
+No summability assumption on the lattice samples of \(q\) is needed.
+
+Here is the link to the trial value. Split \(1/r\) as
+\(\operatorname{erfc}(\alpha r)/r+\operatorname{erf}(\alpha r)/r\).
+The first part has integral \(\pi/\alpha^2\) and an absolutely convergent
+off-diagonal lattice sum. For the second part integrate
+\(2e^{-s^2r^2}/\sqrt\pi\) over \(0<s<\alpha\). For cell displacement
+\(R\) the double integral against two copies of \(\rho\) annihilates
+all Taylor terms through degree three in the displacement perturbation:
+in each term at least one factor has degree at most one. For
+\(|R|\ge 2\sqrt3\,\ell\), the fourth derivative remainder is bounded by
+a cell constant times \(s^4(1+(s|R|)^4)e^{-s^2|R|^2/4}\), integrable
+in \(s\) with bound \(O(|R|^{-5})\). This justifies the section limit
+and interchange with the cell sum. Gaussian periodization at fixed
+\(s>0\) has zero constant term after pairing; at \(z/\ell\),
+\(z\in\mathbb Z^3\setminus\{0\}\), the squared cell transform is
+\(4\) for even component sum and zero otherwise. Tonelli applies to the resulting nonnegative terms. In detail,
+the factor per cell is divided by two particles and by two for pair
+counting, and periodization divides by \(\ell^3=2\). Hence for each
+allowed nonzero \(y=z/\ell\) the contribution is
+\[
+ \frac{4}{4\ell^3}\frac{2}{\sqrt\pi}
+ \int_0^\alpha \frac{\pi^{3/2}}{s^3}e^{-\pi^2|y|^2/s^2}\,ds
+ =\frac{e^{-\pi|y|^2/h}}{2\pi |y|^2},\qquad h=\alpha^2/\pi.
+\] Subtract the included point self
+contribution \(\alpha/\sqrt{\pi}\) per particle. Writing \(\mathcal L^*\) for the indicated even-sum lattice in cycles per
+unit length gives
+\[
+ e_{\rm BCC}=
+ \sum_{v\in\mathcal L\setminus\{0\}}\frac{\operatorname{erfc}(\alpha|v|)}{2|v|}
+ +\sum_{y\in\mathcal L^*\setminus\{0\}}\frac{e^{-\pi|y|^2/h}}{2\pi|y|^2}
+ -\sqrt h-\frac1{2h}.
+\]
+At \(h=1,9/10\), Taylor orders 799 and 800 enclose the exponential
+(and its integrated series for the complementary error function) through
+squared integer norm 84. Each remaining tail is at most
+\(54\cdot85^2(3/8)^{85}<10^{-30}\): the counts are at most \(27n^2\),
+the exponents exceed \(n\), and successive majorants have ratio below
+\(1/2\). Here \(\operatorname{erfc}(x)\le e^{-x^2}\) for \(x\ge0\)
+by shifting the Gaussian tail. We obtain
+\(1.444230751526970063601369256\le D_B\le
+1.444230751526970063601369257\).
+
+The finite sections are trial configurations with \(N=2n^3\)
+in cubes of volume \(N\). The liminf over all integer volumes is no
+larger than that on this subsequence, so \(e_{\rm Jel}\le e_{\rm BCC}\).
+No existence of the full limit or equality of energies is used.
+For context, see \cite{LewinLiebSeiringer}, equations (1)--(2), Theorem~\ref{thm:physical} and equation (10).
+Equation~(10) there quotes only \(-1.4442\) approximately. The
+enclosure here uses the two sums above, not that rounded value.
+
+For catalogue prices use the same cumulative inequalities, now on like-parity
+integer vectors with \(T=2b_j/(\ell s_j)\). For \(T\le12\) combine
+all jumps at equal rational \(T^2\), testing the value before and after
+each jump; the slack is at least \(k_j-8\). Beyond 12, cubical cells
+of side two for each parity coset enclose the count at \(u>\rho_0=1.733\)
+between \(\pi(u\mp\rho_0)^3/3-1\). The first positive term suffices:
+\(7(.909T-\rho_0)^3-2(T+\rho_0)^3\) is positive at 12 and increases
+after division by \(T^3\).
+
+\paragraph{Mixture.}
+Take the convex combination of the two \emph{inequalities} with BCC
+weight \(\theta=.03179\), not a finite perturbation made from the
+infinite lattice. For \(P_5(\lambda r)\) with \(\lambda\ge .99\),
+no bands, exterior volume or BCC shell other than the first contribute:
+the first two radii satisfy \(r_1^6=27/16,\ r_2^3=2\).
+Test the five short fees \(77,38,25,18,8.4\) with jumps at
+\(.93,1,1.04,1.061\), then \(325(x-1.141)^2-13.8324\) on
+\([1.09,1.192]\), then zero, with \(k=181.9636\).
+Each short interval includes its left endpoint and excludes its
+right endpoint. At the \(g\) atoms split at every scaled knot, test actual values
+separately, and minimize each convex quadratic on the closed slab.
+For BCC enclose \(r_1\) between \(1.0911236359717213\) and
+\(1.0911236359717215\) by sixth powers. Bound the first-shell price
+over each resulting product interval by its endpoints, enclosed knots
+and vertex; bisect if needed. Beyond all knots the slack is \(k\).
+The verified mixed slack exceeds \(7.96\cdot10^{-7}\), including
+all jumps. At \(\theta=.03178\), \(\lambda=.999594\) the slack is
+negative. We claim no optimal mixing fraction. The \(g\) test alone fails for this enlarged list: the
+\(P_5\) slack is negative on a slab near \(\lambda=.998769\).
+Since both endpoint inequalities are linear in the finite list of
+weights, the same mixture works for any number of independently
+scaled copies. The second row follows
+from \((1-\theta)D_g+\theta D_B\), without extending the scale range of
+any physical geometry lemma.
+
+\subsection{Keeping the original prices}\label{sec:fixed-prices}
+Let \(F\) be the fixed screen of the main construction,
+\(q_* = 1/r-F\), and \(\mathcal P_*, \beta_*\) its initial aggregate price and
+half-cost (the 425 positive ordinary weights and one \(P_5\), before
+any further payment). Put \(C_0=(F(0)+\int q_*\,dx)/2+\beta_*\).
+For any continuous real even \(H\in L^1\) with \(F-H\) positive definite
+and \(H\ge0\) on the support of \(g\), use the identity with
+\(f=F-H\), hence \(q=q_*+H\); dropping \(\frac12\int H\,dg\)
+and the nonnegative spectral term gives
+\[
+ C_0-\tfrac12(H(0)-\textstyle\int H\,dx)
+ \ge D_g+\beta_*+\tfrac12\int q_*\,dg .
+\]
+This yields row three; the subtracted amount is at most
+\(0.000095944387842362061687\).
+Alternatively, for any continuous real even positive definite replacement
+\(F'\), \(q'=1/r-F'\in L^1\), \(q'\ge \mathcal P_*\) on that support, the cost
+\((F'(0)+\int q'\,dx)/2+\beta_*\) is at least
+\(D_g+\beta_*+\frac12\int \mathcal P_*\,dg\), giving row four. No separate
+\(P_5\) slack for \(g\) is postulated.
+
+The exact bill is formed before any endpoint is rounded, as in
+Appendix~\ref{sec:replay}. For these computations the half-charge \(\beta_*\) is at least
+\(0.000478258835247469464454\). At the atoms the ordered prices use
+\(x=sr\) for the ordinary steps, \(r\) for \(P_5\), with common multiplier
+\(s/M\). The half-integrals there are bounded below by
+\(-0.000442402268978243607348\) for \(\mathcal P_*\) and
+\(-0.000438181120471472337725\) for \(q_*\).
+On all bands and on the exterior both functions are nonnegative.
+For \(q_*\) we use the exponential minorant, using
+the appropriate lower or upper denominator according to the numerator's
+sign. For each band half, subdivide into 15 equal intervals and retain
+only the part through \(r=2\). With positive denominator Bernstein
+coefficients, the smallest ratio of matching coefficients bounds the
+quotient from below by convexity. If necessary use the nonnegative
+bound instead. Integrating the quadratic band density exactly gives
+at least \(0.000014474381303182027230\) in the half-integral.
+All final comparisons use unrounded rational quantities or outward
+bounds, not addition of the printed decimal truncations.
+
+The optional cost check is separate from
+the physical proof. These tests do not rule out repricing beyond the
+specified families, new multi-centre constraints, or a field recovery
+that cannot be represented by the stated single-kernel accounting.
+Neither physical realizability of \(g\) nor BCC optimality is assumed.

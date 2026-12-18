@@ -1,0 +1,29 @@
+dual_controls exit 0
+REJECT zero-smoothing
+REJECT unsupported-negative-atom
+REJECT filled-zero-hole
+REJECT bad-dilation
+REJECT bad-attenuation
+REJECT negative-high-band
+REJECT negative-real-inside
+REJECT discontinuous-end
+EIGHT TARGETED MUTATIONS REJECTED
+REJECT one-tick-overclaim exit 1
+taper exit 0
+Referee full spectral cone {'K': '36', 'tail': '259', 'partial': False, 'cells': 2230, 'margin': '1/50', 'lower_kS_minus_margin_k': '93276326000271/25000000000000', 'mass': '253.42028893117083', 'point_err_units': 2, 'interp_err_units': 938706592}
+Referee tail radial lower ticks at 48 181935677023
+Referee cardinal quadrature 4031 nodes; radial error <= 79114 e-16; objective integral error <= 1 e-16
+Referee finite radial result {'r_cells': 3840, 'spline_subcells': 4183, 'max_subdivisions': 0, 'certified_g_min': '1/10000000', 'point_error_units': 791133, 'interpolation_error_units': 43892876}
+Referee smoothed objective outward ticks 1448091800000 1448091800001 smoothing cost < 1e-32
+Referee full radial, spectral, smoothing, neutrality and objective supports 1448091799880 witness SHA-256 b24a710e78640515c8ea13c05732998f1b658a8a18bcffb72efb714c28f09bdc
+dual exit 0
+whole real tail R= 78 physical Y L1 upper 253.42028893117083 atoms first moment 709.0704018421686 BV 63181.65194386154
+sine transform mesh 2043 error < 3.8460255366382514e-26 seconds 0.71
+SPECTRAL PASS all k; finite H minimum Bernstein floor 42207984586383823382062 / 10000000000000000000000 end 254
+sine transform mesh 40960 error < 1.262762749465855e-20 seconds 12.04
+OBJECTIVE lower ticks 1448091799880 smoothing cost < 6.369045346916133e-36 quad objective err 3.7649144496878534e-10
+real normalized uniform enclosure loss 1.604587409872829e-05 sample 6.285187070335994e-11 interp 1.604576216858716e-05
+RADIAL PASS normalized finite knot panels/leaves 10370 all r; lambda 1 threshold ticks 1448091799880
+PRODUCER CERTIFIED ticks 1448091799880 common claim 1448091799880
+PURE_LOWER_TICKS 1448091799880
+R75_SEPARATION_PASS

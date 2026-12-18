@@ -1,0 +1,17 @@
+{"argv": ["/usr/bin/unshare", "-Urn", "--", "/home/jelreview/public/lean-4.16.0-linux/bin/lean", "-s262144", "-j2", "Audit160.lean"], "cwd": "/home/jelreview/full18b/source/cold160", "exit": 0, "sha256": "a65eebe267b9f1df6ed99cfc913bbd40f92de478f992a86a8fcee3ae89449cd7"}
+R160_PLACEHOLDER_REJECTED
+R160_MODULE_DECL_OK Jellium.R160.quantitative_separation160
+R160_MODULE_DECL_OK Jellium.R160.physical_exact160
+R160_MODULE_DECL_OK Jellium.R160.all_screen_floor160
+R160_MODULE_DECL_OK Jellium.R160.strict_separation160
+R160_MODULE_DECL_OK Jellium.R160.physical_decimal160
+R160_MODULE_CENSUS_PASS 5 staged=0
+R160_ALLOWED_UNION_OBSERVED [propext, Classical.choice, Quot.sound]
+R160_AUDIT_PASS
+'Jellium.R160.physical_exact160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jellium.R160.physical_decimal160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jellium.R160.strict_separation160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jellium.R160.quantitative_separation160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jellium.R160.all_screen_floor160' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+-- stderr --
