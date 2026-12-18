@@ -18,12 +18,18 @@ certified prices are nonnegative.
 
 \subsection{Two color accounts and their common survivor test}\label{sec:mt}
 
-\paragraph{Exact spherical constants.}
-For \(n=13,14\), among \(n\) unit directions in three dimensions
-some pair has scalar product at least \(h_n\), where
+\begin{lemma}[Exact spherical-code cosine thresholds]\label{lem:mt-roots}
+Assuming the published optimality and contact descriptions of
+\cite{MusinTarasov13,MusinTarasov14} for \(n=13,14\) unit vectors on \(S^2\)
+(including the 16-face list in Appendix~\ref{sec:replay}), among any \(n\)
+unit directions in \(\mathbb R^3\) some pair has scalar product strictly
+greater than \(h_n\), where
 \[
  h_{13}=.542636486829,\qquad h_{14}=.563950300360.
 \]
+\end{lemma}
+
+\begin{proof}
 Repeated directions are harmless. For distinct directions use
 Theorem~1 and Figure~1 of each of
 \cite{MusinTarasov13,MusinTarasov14}: they identify the
@@ -122,7 +128,19 @@ The external inputs are optimality and the numerical consequences
 of \cite{MusinTarasov13,MusinTarasov14} at \(\delta_n\), including our
 reading of Figure~1 of \cite{MusinTarasov14} as the 16-face list in
 Appendix~\ref{sec:replay}. The root isolations are derived here.
-\paragraph{Marking rules.}
+\end{proof}
+
+\begin{lemma}[Two-color survivor score bound]\label{lem:marking-count}
+With scaled distances \(x=sr\), \(d=0.68269\), and parent data
+\((a,b,A,c,k,m,g)\) satisfying \(d<A<a<m\le b\), \(A<c\le g<b\)
+and the corner cosine tests below, the unordered arm counts \(G(a,b),G(a,m)\)
+and marked exception counts \(E_c,E_g\) on \(I\) satisfy
+\[
+ 2[G(a,b)+G(a,m)]\le 2k|I|+E_c+E_g .
+\]
+\end{lemma}
+
+\begin{proof}
 All distances up to the three-angle price are scaled, in units
 \(x=sr\).
 Set \(d=.68269\). Write \(G(a,b)\) for the unordered count in
@@ -158,14 +176,30 @@ maximum in the other). Direct substitution verifies these strict corner bounds.
 If there are \(i\) inner and \(j\) outer survivors, then
 \(i+j\le13\) and \(i+{\bf1}_{j>0}\le12\), so \(2i+j\le24\).
 For \(k=13\) we have \(m=b,c=g\), and only \(h_{14}\) is needed,
-giving score at most 26. Thus
-\[
- 2[G(a,b)+G(a,m)]\le 2k|I|+E_c+E_g .
-\]
+giving score at most 26. This proves the stated inequality.
 The two labels are retained even when their cutoffs agree.
+\end{proof}
 
 \subsection{Reversing conflicts and the short-axis tariff}
 
+\begin{proposition}[Ordered prices for catalogue accounts]\label{prop:catalogue-prices}
+Under Lemma~\ref{lem:marking-count} and the conflict-reversal, forced-chord,
+and angular-variant tests detailed in this section and Appendix~\ref{app:active-geometry},
+every active catalogue column defines an ordered price \(P_j\) satisfying \eqref{eq:ordered-price}
+with integer constant \(k_j\in\{12,13\}\), of the form
+\[
+\begin{split}
+ &10{\bf1}_{[d,.920)}+9{\bf1}_{[.920,1)}+
+ \tfrac{11}{2}{\bf1}_{[1,A)}
+ +\tfrac54{\bf1}_{[A,c)}+\tfrac54{\bf1}_{[A,g)}\\
+ &\qquad-\tfrac12{\bf1}_{[a,b)}-\tfrac12{\bf1}_{[a,m)}
+ +\text{discounts and compensating fees}.
+\end{split}
+\]
+\end{proposition}
+
+We establish Proposition~\ref{prop:catalogue-prices} in the remainder of
+this subsection and Sections~\ref{sec:forced-chord}--\ref{sec:angular}.
 For an axis of length \(t\in[p,q]\) and cross distances in
 \([\ell,M]\), put \(W=M^2-\ell^2,\ L=\ell^2-q^2/4,\
  H=M^2-p^2/4,\ V=(W/p)^2+W^2/(4L)\).
@@ -252,7 +286,7 @@ A long edge costs at most five per active account before
 discounting. The two labels together explain the short coefficient
 \((n+E)/2\). At \(A\) use the long, not the short, price.
 
-\subsection{A forced chord for each discounted label}
+\subsection{A forced chord for each discounted label}\label{sec:forced-chord}
 
 For a dangerous occurrence on an axis of length \(t\ge U\) let
 \(h=h_{k+1}\), \(M=m\) for the \(c\) label and \(M=b\) otherwise.
@@ -390,7 +424,22 @@ factor for orientation is due.
 
 \subsection{The three-angle price actually used}
 
-Let \(a_0=1.09\), \(b_0=1.192\), \(m_0=1.141\).
+\begin{proposition}[Five-tier three-angle price]\label{prop:five-tier}
+Let \(a_0=1.09\), \(b_0=1.192\), \(m_0=1.141\), and define \(P_5(r)\) in physical length \(r\) by
+\[
+\begin{array}{c|ccccc}
+ r&[0,.93)&[.93,1)&[1,1.04)&[1.04,1.061)&[1.061,a_0)\\ \hline
+ P_5(r)&77&38&25&18&8.4 ,
+\end{array}
+\]
+\(P_5(r)=325(r-m_0)^2-13.8324\) on \([a_0,b_0]\), and \(P_5(r)=0\) for \(r>b_0\).
+Then on any finite set \(I\subset\mathbb R^3\) with pairwise separation at least \(0.68\), \(P_5\) satisfies the ordered price inequality \eqref{eq:ordered-price} with constant \(k_5=181.9636\):
+\[
+ 181.9636\,|I|+\sum_{i,j\in I,\ i\ne j}P_5(r_{ij})\ge0.
+\]
+\end{proposition}
+
+\begin{proof}
 The triangle price is evaluated at physical \(r\). Select all arms
 in the closed interval \([a_0,b_0]\) at each root. Set
 \(F_{\mathrm{ang}}=\sum_{\ell=0}^{15}\gamma_\ell P_\ell\),
@@ -522,31 +571,32 @@ multiplicity. A conflict with common-neighbor cap \(n\) can
 occur on at most \(\binom n2\) near axes, by reversing its
 two endpoints with the axis endpoints. This explains the first
 four extra debits and why equality at \(H\) bears none.
+\end{proof}
 
 \subsection{The certified instance and the neutral energy}
 
-Let \(F\) denote the screened \emph{spatial} kernel, distinct from
-\(F_{\mathrm{ang}}\), and let \(q_*=v-F\) be the short-range kernel.
-The verified inequality is
+\begin{proposition}[Combined geometric domination]\label{prop:combined-domination}
+Let \(F\) denote the screened \emph{spatial} kernel of Proposition~\ref{prop:screen-kernel}
+(distinct from \(F_{\mathrm{ang}}\)), \(q_*=v-F\), and
+\(M=1000000006559249877727211\). With the 425 positive ordinary weights \(w_j\)
+and \(u=169235694070419296\) indexed in Appendix~\ref{sec:replay},
 \[
  q_*(r)\ge \frac{s}{M}
    \left(\sum_j w_j P_j(sr)+uP_5(r)\right)
- \quad (r\ge0.68286).
+ \qquad (r\ge0.68286),
 \]
-The normalizer is
-\[
- M=1000000006559249877727211.
-\]
+yielding the nonnegative aggregate geometric cost
+\(s(\sum_j k_j w_j+k_5u)/(2M)\) in \eqref{eq:finite-base}.
+\end{proposition}
+
+\begin{proof}
 The fixed vector has 702 listed addresses and 425 positive
 ordinary weights: 245 plain, 43 ordinary two-label, 12 tight
 two-label, 69 ordinary \(c\), 26 tight \(c\), 8 ordinary \(g\),
 6 tight \(g\), 15 angular-variant and one special \(k=13\) column.
 There are 423 positive addresses with parent \(k=12\) and two
-with parent \(k=13\). The multiplier
-\[
- u=169235694070419296
-\]
-is positive. All other multipliers vanish.
+with parent \(k=13\). The multiplier \(u=169235694070419296\)
+is positive, and all other multipliers vanish.
 
 At each jump of the combined price we check both one-sided
 limits and the value assigned at the jump. In
@@ -573,3 +623,4 @@ of the original configuration. Retaining a nonnegative
 \(D_F(\mu,\mu)/2\) or dropping it requires the very same whole-frequency
 positivity certificate. Any optional positive field payments
 and subsequent real-space reserves are separate accounts.
+\end{proof}

@@ -5,13 +5,13 @@
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,bookmarksdepth=2,linktoc=all,pdfauthor={Xu Ziheng},
  pdftitle={A certified lower bound for three-dimensional Coulomb Jellium}]{hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}{Proposition}[section]
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}[proposition]{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}[proposition]{Remark}
 \newcommand{\eJ}{e_{\mathrm{Jel}}}
 \title{\vspace*{.09\textheight}A certified lower bound for three-dimensional Coulomb Jellium\\
 \large Geometric prices and a strict gap to pure radial screening}
@@ -77,9 +77,8 @@ The distance from our lower bound to the BCC trial value is approximately
 \input{dual_appendix}
 \input{reproducibility}
 
-\phantomsection
+\paragraph{Declaration of AI assistance.}\phantomsection
 \addcontentsline{toc}{section}{Declaration of AI assistance}
-\paragraph{Declaration of AI assistance.}
 Large language models assisted with the exploration of proof strategies,
 derivations and counterexamples, the search for numerical witnesses,
 the development of verification code and Lean~4 proofs, and the

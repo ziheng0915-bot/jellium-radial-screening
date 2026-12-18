@@ -54,17 +54,23 @@ add the two caps using volume \(\pi y^2(\rho-y/3)\) for height \(y\)
 and radius \(\rho\). The overlaps are nonincreasing: slice along
 lines parallel to the axis, on each of which two intervals move apart.
 
-\paragraph{Radial certificate.}
-For bulk pairs \(r\ge .68286\) by Section~\ref{sec:bulk-stability}.
-On that entire ray \(T\ge0\), with the following refinements:
+\begin{lemma}[Certified radial lower bounds for \(T\)]\label{lem:radial-T}
+On the entire bulk ray \(r\ge 0.68286\), \(T\ge0\), with the four refinements
 \begin{equation}\label{eq:rc-prices}
 \begin{array}{ll}
  T>2\varepsilon & [.68286,a)\ \text{or}\ [b,h],\\
  T\ge cL_{1.4}+(17\tau/3)(w_c/w_*-1)_+ & [a,b),\\
  T\ge\tau & (h,H],\\
- T\ge\eta & [3,5.54].
+ T\ge\eta & [3,5.54],
 \end{array}
 \end{equation}
+where \(\eta=s\nu/(2MXE_{76}(z))\) with \(X=5.54s\), \(z=\beta X<77\), and
+\(E_{76}(z)=\sum_{i=0}^{75}z^i/i!+z^{76}/[76!(1-z/77)]\).
+Moreover, \(S\ge0\) on \([0.68286,\infty)\).
+\end{lemma}
+
+\begin{proof}
+For bulk pairs \(r\ge .68286\) by Proposition~\ref{prop:bulk-core}.
 We specify the finite proof, including the definition of \(\eta\).
 In the notation of the computation, let \(P\) be the integer coefficient
 polynomial and \(\nu>0\) the reserved slow coefficient of the envelope. Let \(\mathcal R\) be its integer scale (\(10^{100}\)) and
@@ -170,8 +176,22 @@ the other half available. With \(X=5.54s,\ z=\beta X<77\), put
 \]
 Since \(e^z\le E_{76}(z)\), this is a uniform lower bound for
 \(s\nu e^{-\beta x}/(2Mx)\) throughout the closed interval.
+\end{proof}
 
 \subsection{Coverage and the exterior annulus}
+
+\begin{proposition}[Coverage and exterior-annulus credits]\label{prop:cov-ann}
+With \(D_{\rm cov}=\alpha(1-6/(\pi_{\rm hi}D^3))-\lambda_5\,181.9636/2\) and \(D_{\rm ann}=59\eta/2\), any full-space minimizer in \(\Lambda=[0,L]^3\) satisfies
+\[
+ \sum_{\substack{i<j\\i,j\in I}}(S-T)(r_{ij})
+ \ge N D_{\rm cov}-\alpha(N-|I|),
+ \qquad
+ \sum_{\substack{i<j;\ i,j\in I\\3<r_{ij}<5.54}}T(r_{ij})
+ \ge |I_{13}|\,D_{\rm ann}.
+\]
+\end{proposition}
+
+\begin{proof}
 For equal balls of diameter \(D\) at sites of \(I\), integrate
 \(\binom m2\ge m-1\) for their integer multiplicity \(m\)
 on \(\Lambda\) itself: every radius here and in the weighted
@@ -214,14 +234,29 @@ The point sum must be at least \(2\pi-4.681\); hence there are at least
 \(\lceil 2J^2(2\pi_{\rm lo}-4.681)\rceil=59\) such neighbors.
 All have depth \(>13-5.54>7\). There are \(N-O(L^2)\) eligible
 centers and at most two incidences per unordered pair. The second
-credit is therefore \(D_{\rm ann}=59\eta/2\) in the limit.
+credit is therefore \(D_{\rm ann}=59\eta/2\) per site of \(I_{13}\).
+\end{proof}
 
 \subsection{Short pairs: geometry and incidence counts}
-Put
+
+\begin{proposition}[Short-pair weighted-overlap credit]\label{prop:short-credit}
+Let \(W_i=\tfrac12\sum_{j\in I\setminus\{i\},\ r_{ij}\le H}T(r_{ij})\), \(Q=\{i\in I:W_i<\varepsilon\}\), \(q=|Q|/N\),
+\(A_0=4+2(t/R')^3\), \(B_0=36/(\pi_{\rm lo}(D')^3)\), and
 \[
- W_i=\tfrac12\sum_{j\in I\setminus\{i\},\ r_{ij}\le H}T(r_{ij}),
- \qquad Q=\{i\in I:W_i<\varepsilon\},\qquad q=|Q|/N.
+ f_c(q)=c\left(q-\frac6{\pi_{\rm lo}\,1.4^3}\right)
+ +\frac{\tau}{6}\left(\frac{17(A_0q-B_0)}{w_*}-132q\right)
+ +\varepsilon(1-q).
 \]
+Then \(D_{\rm short}:=f_c(1)\le f_c(q)\) for all \(0\le q\le1\), and
+\[
+ \sum_{\substack{i<j;\ i,j\in I\\r_{ij}\le H}}T(r_{ij})
+ \ge N f_c(q)-\varepsilon(N-|I|)
+ \ge N D_{\rm short}-\varepsilon(N-|I|).
+\]
+\end{proposition}
+
+We prove Proposition~\ref{prop:short-credit} in this subsection and
+Section~\ref{sec:short-credit-finish}.
 By \eqref{eq:rc-prices}, any two distinct sites of \(Q\) are either
 near (\(a\le r<b\)) or far (\(r>h\)). All arms, centers and chords
 in the counting argument below have endpoints in \(Q\).
@@ -305,7 +340,7 @@ is at least
 \]
 for every integer \(d\), including zero.
 
-\subsection{A weighted overlap constraint and the short credit}
+\subsection[A weighted overlap constraint and completion of Theorem 1]{A weighted overlap constraint and completion of Theorem~\ref*{thm:physical}}\label{sec:short-credit-finish}
 Use large balls of radius \(R'\) and disjoint small balls of radius
 \(t\) at the sites of \(Q\) (\(2t<a\)). For large-ball multiplicity
 \(m\), integrate \(\binom m2\ge 2m-3\) off the small balls and
@@ -355,8 +390,9 @@ Consequently the short credit per particle is at least
 Direct substitution gives \(0<c+(\tau/6)(17A_0/w_*-132)<\varepsilon\).
 The affine minimum on \(0\le q\le1\) is \(D_{\rm short}=f_c(1)\);
 no convergence of \(q\) or universal cheapness is assumed.
+This completes the proof of Proposition~\ref{prop:short-credit}.
 
-\paragraph{Completion of the proof.}
+\begin{proof}[Proof of Theorem~\ref{thm:physical}]
 Let \(\Sigma_I\) denote summation over unordered distinct pairs
 in \(I\). We now collect the finite losses. All multiplicity
 integrals may use the original cube of volume \(N\): even the
@@ -412,5 +448,6 @@ difference outwards gives a width of one unit:
  1.448053927419448491963052 .
 \]
 Rounding the cost upwards proves \(e_{\rm Jel}\ge-1.448053927420\).
+\end{proof}
 These are enclosures of a certificate cost, not two-sided estimates
 of the physical energy.

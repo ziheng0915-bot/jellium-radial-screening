@@ -10,7 +10,7 @@ At density one with interaction 1/r, the paper proves a lower bound of −1.4480
 
 ## Changes since [version 1.0](https://doi.org/10.5281/zenodo.24929967)
 
-The physical estimate incorporates stability, local geometry and three real-space credits. The supplement includes exact rational checks, a Lean 4 proof with explicit external geometric hypotheses, and a map of theorem statements and evidence. The paper describes AI assistance on page 38.
+The physical estimate incorporates stability, local geometry and three real-space credits. The supplement includes exact rational checks, a Lean 4 proof with explicit external geometric hypotheses, and a map of theorem statements and evidence. The paper describes AI assistance on page 40.
 
 ## Verification
 

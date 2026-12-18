@@ -111,6 +111,25 @@ independently of all four. The physical roots state limiting lower bounds.
 The interval in Section~\ref{sec:real-credits} encloses the cost
 computed from the paper's exact payments.
 
+\paragraph{Top-level specification alignment.}
+To allow human referees to audit the formal statement boundaries without
+reading internal proof modules, the following table aligns the top-level
+Lean definitions referenced by the five roots above with their definitions
+in the text (full Lean source excerpts are indexed in
+\path{02_Proof_Map/paper_to_lean_map.md}).
+\begin{center}\small
+\begin{tabular}{@{}p{.26\linewidth} p{.20\linewidth} p{.48\linewidth}@{}}
+\hline
+Lean symbol & Paper location & Formal content\\ \hline
+\texttt{cube125}, \texttt{side132} & \S\ref{sec:theorem} & Closed cube \([0,L]^3\subset\mathbb R^3\) with \(L=N^{1/3}\) (real cube root).\\
+\texttt{E127}, \texttt{E\_N132} & \S\ref{sec:theorem} & Neutral energy \(E_v\) (unordered pairs, density one) and full-space injective infimum \(E_N\).\\
+\texttt{e\_Jel132} & \S\ref{sec:theorem} & \(\liminf_{N\to\infty} E_N/N\) in \texttt{EReal} along \(N\in\mathbb N\) (\(N=0\) irrelevant).\\
+\texttt{Screen143}, \texttt{J143} & \S\ref{sec:theorem}, Prop.~\ref{prop:pure-floor} & Continuous real radial positive-type \(f\) on \(\mathbb R^3\), integrable \(q=v-f\ge0\) off zero, and \(J(f)=\tfrac12(f(0)+\int q)\).\\
+\texttt{PaperMax159} & \S\ref{sec:mt} (Lemma~\ref{lem:mt-roots}) & Maximizing unit configurations of 13 and 14 distinct points on \(S^2\) \cite{MusinTarasov13,MusinTarasov14}.\\
+\texttt{Source13\_159}, \texttt{MT14\_159} & \S\ref{sec:mt}, \S\ref{sec:replay} & 13-point angle chain and 14-point 16-face cyclic sector conditions at the attained angles.\\ \hline
+\end{tabular}
+\end{center}
+
 
 In the table, K means Lean 4 kernel verified, P means exact Python
 arithmetic, and A means analytic prose only. A label applies to the

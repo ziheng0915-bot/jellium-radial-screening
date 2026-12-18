@@ -27,7 +27,8 @@ independent fixed scales are permitted. For a radial measure \(m\) put
 For the pure or catalogue test require \(q\ge \mathcal P\) on \({\rm supp}\,g\);
 for the mixture require it also at every nonzero BCC displacement.
 The last two tests replace these hypotheses by the ones stated below.
-Our conclusions for this accounting, without additional credits, are
+\begin{proposition}[Four restricted cost obstructions]\label{prop:obstructions}
+Under the accounting above (without additional real-space credits), the cost \(C_{\rm test}\) obeys the four lower bounds
 \[
 \begin{array}{@{}l l@{}}
 \text{pure or catalogue only}& C_{\rm test}\ge1.447903430984131540\\
@@ -37,6 +38,7 @@ Our conclusions for this accounting, without additional credits, are
 \text{new kernel, same fixed prices}& C_{\rm test}\ge1.447939287550400765857106 .
 \end{array}
 \]
+\end{proposition}
 The first row with an empty list (\(\mathcal P=\beta_{\rm p}=0\)) applies to pure
 screening, but its test only requires \(q\ge0\) on
 \(\operatorname{supp}g\); the class in
@@ -166,7 +168,17 @@ in twice the normalized energy. Thus
 Only majorization at the BCC distances is used at this endpoint.
 No summability assumption on the lattice samples of \(q\) is needed.
 
-Here is the link to the trial value. Split \(1/r\) as
+\begin{proposition}[BCC trial upper bound and Ewald enclosure]\label{prop:bcc-ewald}
+With \(D_B=-e_{\rm BCC}\) the energy per particle of the neutral BCC lattice sections,
+\[
+ 1.444230751526970063601369256\le D_B\le
+ 1.444230751526970063601369257,
+\]
+and consequently \(e_{\rm Jel}\le e_{\rm BCC}=-D_B\).
+\end{proposition}
+
+\begin{proof}
+Split \(1/r\) as
 \(\operatorname{erfc}(\alpha r)/r+\operatorname{erf}(\alpha r)/r\).
 The first part has integral \(\pi/\alpha^2\) and an absolutely convergent
 off-diagonal lattice sum. For the second part integrate
@@ -211,9 +223,10 @@ The finite sections are trial configurations with \(N=2n^3\)
 in cubes of volume \(N\). The liminf over all integer volumes is no
 larger than that on this subsequence, so \(e_{\rm Jel}\le e_{\rm BCC}\).
 No existence of the full limit or equality of energies is used.
-For context, see \cite{LewinLiebSeiringer}, equations (1)--(2), Theorem~\ref{thm:physical} and equation (10).
+For context, see \cite{LewinLiebSeiringer}, equations (1)--(2), Theorem~1 and equation (10).
 Equation~(10) there quotes only \(-1.4442\) approximately. The
 enclosure here uses the two sums above, not that rounded value.
+\end{proof}
 
 For catalogue prices use the same cumulative inequalities, now on like-parity
 integer vectors with \(T=2b_j/(\ell s_j)\). For \(T\le12\) combine

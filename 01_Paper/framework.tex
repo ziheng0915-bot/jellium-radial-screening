@@ -122,15 +122,34 @@ or shell transform averages \(\sin t/t\in[-1/4,1]\): on
 \(|\sin t|\le1\). Hence
 \(0\le\widehat\psi\le 2.4(5/8)^2<1\) by the Gram form.
 
-\subsection{Positive residual and the finite identity}
+\subsection{Positive residual, finite identity, and kernel cost}
 Use the transfer exactly once:
 \[
  A=W-W*\psi,\qquad q_*=q_s+f*\psi+A,\qquad
  F=(f-W)-(f-W)*\psi .
 \]
-Then \(v=q_*+F\). We prove \(D_F(\mu,\mu)\ge0\) without
-requiring either \(W\) or \(\psi\) to have a spatial sign.
+Then \(v=q_*+F\).
 
+\begin{proposition}[Positive-type screened kernel and cost enclosure]\label{prop:screen-kernel}
+The radial kernel \(F\) is continuous and of positive type on \(\mathbb R^3\), and \(q_*=v-F\) belongs to \(L^1(\mathbb R^3)\) with finite absolute first moment. For every finite injective placement \(X=(x_1,\ldots,x_N)\) in \(\mathbb R^3\) with \(\mu=n-b\),
+\begin{equation}\label{eq:neutral-identity}
+ E_v=\sum_{i<j}q_*(r_{ij})-D_{q_*}(n,b)+\tfrac12D_{q_*}(b,b)
+ -\tfrac N2F(0)+\tfrac12D_F(\mu,\mu),
+\end{equation}
+with \(D_F(\mu,\mu)\ge0\) (without requiring either \(W\) or \(\psi\) to have a spatial sign). Moreover, the kernel cost \(C_{\rm ker}=\tfrac12(F(0)+\int_{\mathbb R^3} q_*)\) satisfies
+\[
+ 10^{24}C_{\rm ker}\in
+ [1447575668632805611751192,1447575668632805611751193],
+\]
+and the tighter working enclosure
+\[
+ 1447575668632805611751192689811
+ \le 10^{30} C_{\rm ker}\le
+ 1447575668632805611751192689813 .
+\]
+\end{proposition}
+
+\begin{proof}
 Let \(K=|k|\), \(X=(K/s)^2\). In units \(4\pi/s^2\), write
 \(\widehat q_s=N_q(X)/(M D_q(X))\). Radial Fourier integration
 transforms \(x^j e^{-ax}/x\) in these units to
@@ -191,15 +210,9 @@ justify the preceding interchange. In particular
  \tfrac12D_F(\mu,\mu)=\sum_{i<j}F(r_{ij})+\tfrac N2F(0)
  -D_F(n,b)+\tfrac12D_F(b,b).
 \]
-For distinct sites we thus have the finite identity
-\begin{equation}\label{eq:neutral-identity}
- E_v=\sum_{i<j}q_*(r_{ij})-D_{q_*}(n,b)+\tfrac12D_{q_*}(b,b)
- -\tfrac N2F(0)+\tfrac12D_F(\mu,\mu).
-\end{equation}
-Only the regular diagonal is subtracted; \(q_*(0)\) is never used.
+For distinct sites we thus obtain the finite identity \eqref{eq:neutral-identity}; only the regular diagonal is subtracted, and \(q_*(0)\) is never used.
 
-\subsection{Self energy and the spatial envelope}
-For a radial average against the signed measure \(\psi\), denote the
+We next evaluate the self energy and kernel cost. For a radial average against the signed measure \(\psi\), denote the
 radius by \(t\) and a fixed axial projection by \(z\). For each pair
 of balls of radii \(a,b\) put \(l=|a-b|\), \(d=a+b\).
 Their radial convolution density, obtained by integrating the two
@@ -256,13 +269,12 @@ For \(Y=.64(a+|b'|)\) the component error is at most
 \(4Y^{341}/[341!(1-Y/342)]<10^{-178}\) for the rates used here
 (not 658). Thus a floored scaled result \(m\) encloses the true component
 between \((m-1)10^{-178}\) and
-\((m+2)10^{-178}\). The resulting cost satisfies
-\[
- 10^{24}C_{\rm ker}\in
- [1447575668632805611751192,1447575668632805611751193].
-\]
+\((m+2)10^{-178}\). Evaluating the rational expression for \(C_{\rm ker}\)
+yields the displayed 24-place and 30-place enclosures (which also cover
+the independent 36-place enclosure).
+\end{proof}
 
-\paragraph{Why the signed remainder matters.}
+\begin{remark}[Why the signed remainder matters]\label{rem:signed-remainder}
 The radial kernel \(F\) is continuous and of positive type by Fourier
 inversion above, and \(q_*=v-F\) is integrable by the estimates below.
 If \(q_*\) were nonnegative off zero, then \(F\in\mathcal F\) and
@@ -271,18 +283,25 @@ Proposition~\ref{prop:pure-floor}. Thus \(q_*\) is negative somewhere.
 It is positive near zero since \(F\) is bounded there. The geometric
 prices in Section~\ref{sec:pair-prices} control the negative
 contributions in the pair sum.
+\end{remark}
 
-The spatial comparisons used in Section~\ref{sec:real-credits} are obtained
-as follows. Subtracting the projected transfer from the original
+\subsection{Spatial minorant and surface estimates}
+\begin{lemma}[Spatial minorant for \(q_*\)]\label{lem:spatial-minorant}
+The projected transfer satisfies \(A(r)\ge0\) for all \(r\ge 0.68\).
+Moreover, for all \(x=sr\ge x_0=0.68269\),
+\[
+ q_*(r)-A(r)\ \ge\ \frac{s}{Mx}
+ \left[e^{-33x}\sum_{i=0}^{144}P_i^*x^i+ p_*e^{-\beta x}\right],
+\]
+with rational coefficients \(P_i^*\) (multiples of \(10^{-100}\)) and \(p_*>0\) constructed below.
+\end{lemma}
+
+\begin{proof}
+Subtracting the projected transfer from the original
 one gives \(r e^{20r}A(r)\) as a degree-25 polynomial. Lower its
 coefficients using the preceding moment enclosures, translate by
 \(.68\), and use the same ray test with scale 2 (seven leaves). Thus \(A(r)\ge0\) for \(r\ge.68\).
-For \(x\ge x_0=.68269\), the polynomial minorant gives
-\[
- q_*(r)-A(r)\ \ge\ \frac{s}{Mx}
- \left[e^{-33x}\sum_{i=0}^{144}P_i^*x^i+ p_*e^{-\beta x}\right].
-\]
-Indeed, with \(Z=sz\) write \(m_j(a,b')=\int Z^j
+For \(x\ge x_0=.68269\), with \(Z=sz\) write \(m_j(a,b')=\int Z^j
  e^{(-a+i b')Z}\,d\psi\). If \(d_i\) are ordinary coefficients
 of \(\sum c_jL_j(66x)\), take \(P_i^*\) by rounding
 \(d_i-\sum_{j\ge i}\binom ji d_j m_{j-i}(33,0)\)
@@ -310,8 +329,8 @@ is at least
 This follows by expanding the translated polynomial and bounding
 the imaginary part by the modulus. The expression increases and is
 above \(.0698\) at \(x_0\), so the modulation may be discarded.
+\end{proof}
 
-\subsection{Surface estimates for the full neutral system}
 Take a full-space minimizer. Section~\ref{sec:bulk-stability} gives
 confinement in the closed cube and global separation \(.68\).
 Write \(I_d\) for the sites of depth at least \(d\), and \(I=I_7\).
@@ -320,12 +339,38 @@ For \(\rho_p=.34\), put
  V_p=\tfrac{4\pi}3\rho_p^3,\qquad
  B_p=6(1+2\rho_p)^2/V_p.
 \]
+
+\begin{proposition}[Surface error and finite-volume base ledger]\label{prop:finite-base}
+For any full-space minimizer in \(\Lambda=[0,L]^3\) (\(N=L^3\ge1\)),
+\begin{equation}\label{eq:depth-count}
+ N-|I_d|\le B_p(1+d)L^2\qquad(d\ge0).
+\end{equation}
+With the ordered prices of Section~\ref{sec:pair-prices} (ordinary entries
+stored in the certificate tables as integer multiples of \(1/320\),
+five-tier price in physical length) and the residual pair kernel
+\[
+ S(r)=q_*(r)-\frac{s}{M}
+ \left(\sum_j w_jP_j(sr)+uP_5(r)\right),
+\]
+there is a finite constant \(K_0\) independent of \(N\) such that
+\begin{equation}\label{eq:finite-base}
+ E_N\ge -NC_0+\sum_{\substack{i<j\\i,j\in I}} S(r_{ij})-K_0L^2,
+ \qquad
+ C_0=C_{\rm ker}+\frac{s}{2M}
+ \left(\sum_j k_jw_j+181.9636u\right).
+\end{equation}
+With the integer witness totals
+\(\sum_j k_jw_j=925890546976162116964\) and \(u=169235694070419296\),
+\[
+ 10^{24} C_0\in
+ [1448053927468053081215646,1448053927468053081215647].
+\]
+\end{proposition}
+
+\begin{proof}
 The disjoint open \(\rho_p\)-balls of sites of depth at most \(d\)
 lie in six slabs, each of volume at most
-\((d+2\rho_p)(L+2\rho_p)^2\). As \(L\ge1\), this gives
-\begin{equation}\label{eq:depth-count}
- N-|I_d|\le B_p(1+d)L^2\qquad(d\ge0),
-\end{equation}
+\((d+2\rho_p)(L+2\rho_p)^2\). As \(L\ge1\), this gives \eqref{eq:depth-count},
 even if no site survives.
 
 Set \(\mathcal J_m=\int |y|^m|q_*(y)|\,dy\) for \(m=0,1\).
@@ -363,16 +408,9 @@ for the absolute loss. Take
  K_0=B_p(\mathcal J_0+\mathcal J_1)
        +\tfrac{\sqrt3}2\mathcal J_1+8B_p\mathcal P_{\rm pack} .
 \end{equation}
-The stronger interior separation gives \(r>.683\) on \(I\),
+The stronger interior separation of Section~\ref{sec:bulk-stability} gives \(r>.683\) on \(I\),
 hence \(sr>.68269\), unlike the global separation alone.
 
-With the ordered prices of Section~\ref{sec:pair-prices} (ordinary entries
-stored in the certificate tables as integer multiples of \(1/320\),
-five-tier price in physical length), put
-\[
- S(r)=q_*(r)-\frac{s}{M}
- \left(\sum_j w_jP_j(sr)+uP_5(r)\right).
-\]
 Use the 425 positive ordinary weights and the additional weight \(u\)
 from Appendix~\ref{sec:replay}. All unlisted weights vanish.
 Only the tabulated price numerators are divided by 320.
@@ -380,37 +418,15 @@ Neither the integer charge \(k_j\) in \eqref{eq:ordered-price}
 nor the integer multiplier \(w_j\) carries a factor of 320.
 Thus \(\sum_j k_jw_j\) is integral, while the event table stores
 \(G(x)=320\sum_j w_jP_j(x)\).
-Sum the directed price inequalities with these weights.
+Sum the directed price inequalities of Section~\ref{sec:pair-prices} with these weights.
 The aggregate bill is nonnegative, so replacing \(|I|\) by \(N\)
 only weakens the lower bound. Converting ordered pairs to unordered
-pairs once gives the base cost
-\[
- C_0=C_{\rm ker}+\frac{s}{2M}
- \left(\sum_j k_jw_j+181.9636u\right).
-\]
-Dropping the nonnegative full-field term in
-\eqref{eq:neutral-identity} now yields
-\begin{equation}\label{eq:finite-base}
- E_N\ge -NC_0+\sum_{\substack{i<j\\i,j\in I}} S(r_{ij})-K_0L^2 .
-\end{equation}
-The witness gives the following two integers:
-\[
- \sum_j k_jw_j=925890546976162116964,\qquad
- u=169235694070419296.
-\]
-For the sum retain the tighter working interval
-\[
- 1447575668632805611751192689811
- \le 10^{30} C_{\rm ker}\le
- 1447575668632805611751192689813 .
-\]
-The rational kernel calculation also fits inside these bounds
-when enclosed at 36 decimal places. Add the exact bill to the
-working bounds before rounding outwards.
-Using the displayed 24-place kernel ceiling as input would
-overshoot the next upper endpoint. The result is
-\[
- 10^{24} C_0\in
- [1448053927468053081215646,1448053927468053081215647].
-\]
+pairs once gives the base cost \(C_0\), and dropping the nonnegative
+full-field term in \eqref{eq:neutral-identity} yields \eqref{eq:finite-base}.
+Adding the exact rational bill to the 30-place working bounds of
+Proposition~\ref{prop:screen-kernel} before rounding outwards yields
+the stated 24-place enclosure for \(C_0\).
+(Using the displayed 24-place kernel ceiling as input would
+overshoot the upper endpoint.)
 No bulk subset was assigned its own neutral background.
+\end{proof}

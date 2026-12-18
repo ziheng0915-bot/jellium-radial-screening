@@ -1,6 +1,6 @@
 # 论文与 Lean 证明对照
 
-适用 [署名稿](../01_Paper/main.pdf)，39 页（目录 p.2）。页码按本轮编译的 PDF 与 LaTeX 标签核对。[原始声明表](Paper_Lean.tsv) 保留 R76 旧标签，查新位置以本表为准。[文献版本表](Sources159.tsv) 列原始 PDF 的 SHA-256。路径以交付根目录为基准。
+适用 [署名稿](../01_Paper/main.pdf)，41 页（目录 p.2）。页码按本轮编译的 PDF 与 LaTeX 标签核对。[原始声明表](Paper_Lean.tsv) 保留 R76 旧标签，查新位置以本表为准。[文献版本表](Sources159.tsv) 列原始 PDF 的 SHA-256。路径以交付根目录为基准。
 
 ## 一、五个直接结论
 
@@ -8,21 +8,21 @@
 |---|---|---|---|---|
 |p.4 定理 1 第一个不等式|physical_exact160|G|−1448053927419448491963052/10²⁴ ≤ e_Jel132，A、K|L、P|
 |p.4 定理 1 十二位界|physical_decimal160|G|−1448053927420/10¹² ≤ e_Jel132，A、K|L、P|
-|p.4 定理 2 严格分离，p.31 §8|strict_separation160|G、S|对每个 f，−J(f) < e_Jel132，A、K|L、P、D|
-|p.4 定理 2 定量分离，p.31 §8|quantitative_separation160|G、S|对每个 f，−J(f)+37872460/10¹² ≤ e_Jel132，A、K|L、P、D|
-|p.4 定理 2 地板，p.32 命题 B.1|all_screen_floor160|仅 S|1448091799880/10¹² ≤ J(f)，A、K|L、D|
+|p.4 定理 2 严格分离，p.32 §8|strict_separation160|G、S|对每个 f，−J(f) < e_Jel132，A、K|L、P、D|
+|p.4 定理 2 定量分离，p.32 §8|quantitative_separation160|G、S|对每个 f，−J(f)+37872460/10¹² ≤ e_Jel132，A、K|L、P、D|
+|p.4 定理 2 地板，p.34 命题 B.1|all_screen_floor160|仅 S|1448091799880/10¹² ≤ J(f)，A、K|L、D|
 
 - **Lean 内核已证**。L 指本机实际执行的 [cold_all.py](../03_Lean_Supplement/evidence18b/cold_all.py) 全冷构建和 [verify_logs.py](../03_Lean_Supplement/cold160/verify_logs.py) 日志核验。见 [现场记录](../03_Lean_Supplement/evidence18b/)、[回执](../03_Lean_Supplement/receipt.json) 和 [封箱说明](../03_Lean_Supplement/README.md)。两次退出码均为 0。reproduce.sh 为事后整理的便捷包装，论文记录为语法检查。公开版另已通过预检，装配差异见封箱说明。五根精确源码见下。A 为 [c0511](../03_Lean_Supplement/c0511.log)，逐根仅 propext、Classical.choice、Quot.sound。K 为 [c0512](../03_Lean_Supplement/c0512.log)，46 个负签名及 33 条必经路径。A、K 从历史日志中原样摘出，见上述链接。并非每个中间定义都有单独的负控。
 - **外部引用定理与图形输入**。G 是以下四个显式参数。S 是所给 f 的 Screen143 条件。两类条件均出现在类型中，不是另加的内核公理。actual_floor158 经 all_screen_floor159 传到 all_screen_floor160，只取 S，路径另含 actual_dual158、weak_dual_all144 与 actual_score150。把两个十进制数相减的 separation_gap143 单独不足以证明逐 f 分离。
 - **Python 独立验算**。在 04_Exact_Python_Checks 下统一使用 `python -I -S -B`，P 为 [verify_all.py 日志](../05_Review_Logs/verify_all.py.log)，D 为 [separation/checks_separation.py 日志](../05_Review_Logs/checks_separation.py.log)。另见 [portable/run_portable.py 日志](../05_Review_Logs/run_portable.py.log) 的七项物理负控，D 含八个变异和提高一个末位单位的拒绝。Python 核对有限算术，解析含义由证明给出。
-- **仅诊断**。与 BCC 的距离、经验改善比率不进入五根。pp.26–31 §7 有各自适用范围的成本不等式，不能充当命题 B.1 或普遍物理结论。pp.31–32 附录 A 列活跃几何表。
+- **仅诊断**。与 BCC 的距离、经验改善比率不进入五根。pp.28–31 §7 有各自适用范围的成本不等式，不能充当命题 B.1 或普遍物理结论。pp.32–34 附录 A 列活跃几何表。
 
 ## 二、定义、推理依赖与外部前提
 
 1. p.3 §2 及 pp.4–9 式 (1)–(4)。cube125 是闭立方体，side132 取实立方根，List.range N 恰有 N 个不同标签。E_N132 对标签上单射的全空间赋值取 sInf。球外或立方体外点仍可竞争。E127 对有向和除二，背景密度一。e_Jel132 先取实值商再嵌入 EReal 并取 atTop 下极限。零项不影响尾滤子。
-2. pp.9–13 (S1)–(S3)、pp.13–20 (G1)、pp.20–26 (5)–(8)。全局 .68 不足以进入缩放价格。深七 >.683，降至 .68286 后仍过缩放门槛。式 (8) 的具体常数及论文成本区间下端没有作为物理根的输出。Python 核成本 30 位工作界包住 36 位复算，先加有理账单，减三项精确抵扣，最后成本向上舍入。参见 [反例](../05_Review_Logs/rounding.py)。
-3. pp.3–4、32–35 (9)–(13)。Screen143 要求实连续径向，任意有限列表、任意实权重半正定，q 可积且逐点在零外非负。v143 在零处使用全定义逆元，单点不影响积分。没有要求 f 可积或频谱有密度。J143 的半因子乘原点值与积分之和。
-4. pp.13–15 §5.1、pp.35–38 附录 C。以下页码为 arXiv 指定版本的印刷页。两个最优性与两个几何输入要在同一对构型的各自最小夹角上配对使用。
+2. pp.9–13 (S1)–(S3)、pp.13–21 (G1)、pp.21–27 (5)–(8)。全局 .68 不足以进入缩放价格。深七 >.683，降至 .68286 后仍过缩放门槛。式 (8) 的具体常数及论文成本区间下端没有作为物理根的输出。Python 核成本 30 位工作界包住 36 位复算，先加有理账单，减三项精确抵扣，最后成本向上舍入。参见 [反例](../05_Review_Logs/rounding.py)。
+3. pp.3–4、34–36 (9)–(13)。Screen143 要求实连续径向，任意有限列表、任意实权重半正定，q 可积且逐点在零外非负。v143 在零处使用全定义逆元，单点不影响积分。没有要求 f 可积或频谱有密度。J143 的半因子乘原点值与积分之和。
+4. pp.14–15 §5.1、pp.36–40 附录 C。以下页码为 arXiv 指定版本的印刷页。两个最优性与两个几何输入要在同一对构型的各自最小夹角上配对使用。
 
 |G|原文出处|精确范围及转接|
 |---|---|---|
@@ -33,22 +33,22 @@
 
 这里按文献图形给出角数据的存在性。图到有序面的对应是外部输入。接入以后由 mapped_inputs159 合并，代数根与界不依赖印刷近似值。
 
-### 式 (8) 与内核证明的衔接（pp.26、37）
+### 式 (8) 与内核证明的衔接（pp.27、39）
 
 封箱 archives 内 Task132 的 ledger132/Instance132.lean 中，finite_lower132 用 finite_min132 与 finite_close_ledger132 取得对每个 N≥1 的 E_N132 ≥ −N C_hi132 − K_tot132 L²。ThermoCore132.lean 中 thermo_transfer132 通过 surface_zero132 令 K_tot132/L 趋于零。thermo_lower132 再用 C_hi_interval132 的上端。后续实例化接入 thermo_lower_actual141，经过 R142 的球面码推导以及 R159 的外部输入映射，最终得到 physical_exact160。
 
 - K_tot132 = K0_131 + H125(7)(α+ε) + H125(13)D_ann，其中 H125(d)=1458(d+2)。K0_131 采用 Bp131=2916 与自身壳层上界。这与正文的表面积误差同阶，不要求两套常数相等。正文 K₁<0.009 只作量级说明。
-- BillDefs132.lean 中 C0_hi132 取 24 位核成本上端加精确账单。C_hi132 再减 cov108、ann106 与 ShortWitness.lo/scale。这个构造足够推出相同的最终上端。第 9 页的较紧中间区间仍需正文的高精度计算。舍入反例仅针对用较粗的上端重现该中间区间。
-- p.7 的变号论证由正文核成本界与 p.32 命题 B.1 推出。它是两条结论的解析推论，不另计为顶层声明。
+- BillDefs132.lean 中 C0_hi132 取 24 位核成本上端加精确账单。C_hi132 再减 cov108、ann106 与 ShortWitness.lo/scale。这个构造足够推出相同的最终上端。第 8 页的较紧中间区间仍需正文的高精度计算。舍入反例仅针对用较粗的上端重现该中间区间。
+- p.7 的变号论证由正文核成本界与 p.34 命题 B.1 推出。它是两条结论的解析推论，不另计为顶层声明。
 
 ### 冷链审计与证据范围
 
 原始 ZIP SHA-256 为 1f381433b8acb86aee98c8cd08a14831ded0bd9fe9ed1413cd30296c353ca129。修订 ZIP 为 e0920cb84e8996d0430664dad7fae9a2ab67bb7e362a009a53bcf8810bdf12ae。513 项检查、46 项负签名均对应修订后的独立冷重建。receipt.json 的 stages 提供分阶段参数，evidence18b/ 保存时间、输出、错误流和退出码，没有顶层 shell 命令逐字记录。
 
 
-- pp.37–38 附录 C。原驱动 ZIP 1f381433… 的 c0449 把打印子集误作完整公理表。修订 ZIP e0920cb8… 只调整 cold_checks.py 与 SHA256SUMS，见 [gate.diff](../03_Lean_Supplement/gate.diff)。Lean 源码未变。R164 复查 R160 记录的一致性与顶层日志是否齐备，[attestation.diff](../03_Lean_Supplement/attestation.diff) 仅调整旁证工具中的包与输入清单摘要。Lean、Mathlib 固定 v4.16.0，其余公开依赖见 [packages.tsv](../03_Lean_Supplement/public-kit/packages.tsv)。
-- pp.35–36。按 faces14_159 的 16 个循环读取 28 条边，每条恰出现两次。14 个顶点各有四个扇区，邻接环均闭合。扇区角取自定理 1 的最优嵌入，角和由命题 3.2(3) 给出，不能仅用组合计数推出。对应 S 的一个实例是连续延拓的 erf(r)/r。
-- p.36 分节表区分内核证明、独立算术和解析叙述。§§2–6 和附录 A 的活动价格接入 thermo_lower_actual141。§7 不进入该根。附录 B 的屏蔽界独立成立。Lean 紧凑求积见 Compact151.lean 中 compactPanel151，80 个面板各宽 1/2，节点间隔 1/64。Python 使用 1280 个面板各宽 1/32，实域 10370 叶。两者证明同一命题 B.1。
+- p.39 附录 C。原驱动 ZIP 1f381433… 的 c0449 把打印子集误作完整公理表。修订 ZIP e0920cb8… 只调整 cold_checks.py 与 SHA256SUMS，见 [gate.diff](../03_Lean_Supplement/gate.diff)。Lean 源码未变。R164 复查 R160 记录的一致性与顶层日志是否齐备，[attestation.diff](../03_Lean_Supplement/attestation.diff) 仅调整旁证工具中的包与输入清单摘要。Lean、Mathlib 固定 v4.16.0，其余公开依赖见 [packages.tsv](../03_Lean_Supplement/public-kit/packages.tsv)。
+- p.37。按 faces14_159 的 16 个循环读取 28 条边，每条恰出现两次。14 个顶点各有四个扇区，邻接环均闭合。扇区角取自定理 1 的最优嵌入，角和由命题 3.2(3) 给出，不能仅用组合计数推出。对应 S 的一个实例是连续延拓的 erf(r)/r。
+- pp.37–38 分节表区分内核证明、独立算术和解析叙述，并附顶层 Lean 定义与正文公式对照简表。§§2–6 和附录 A 的活动价格接入 thermo_lower_actual141。§7 不进入该根。附录 B 的屏蔽界独立成立。Lean 紧凑求积见 Compact151.lean 中 compactPanel151，80 个面板各宽 1/2，节点间隔 1/64。Python 使用 1280 个面板各宽 1/32，实域 10370 叶。两者证明同一命题 B.1。
 
 ## 三、封箱声明原文
 
